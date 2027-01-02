@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.123.0
+// @name         YTKit v4.124.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.123.0
+// @version      4.124.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/YTKit-core.user.js#sha256=58c599094aec5623b49cc3f4d091011633e94726a662984f13c8976f485cdaf3
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/YTKit-features.user.js#sha256=9451bcd88d0fb91275e6a3d8a43f96d39d017e3329efe43aae6a0a1178a64a8f
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/YTKit-app.user.js#sha256=ee448dbb840a4f56d4af31a8a07b0c698d67a469911b6054148532fad1f516ff
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/ar/messages.json#sha256=15edb7546bd54a4dfeeb2acc0a7da939ce4af6905a5f717b27938a2e1309833e
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/de/messages.json#sha256=44538a353459355165299e8e5b3b31dfdd173de209e97f4ac342d2e9ffee1047
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/es/messages.json#sha256=6d995f87a078337dd115f58c907aded03fb38ee28951b6b849de5efe4a7f2a67
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/fr/messages.json#sha256=5b67f49e4073d13f0c0f72fa7b44d76fa8232e8d51b51c8a7fac86713c399f87
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/it/messages.json#sha256=7c90673adcfa315d98502e2062e785ef4730720f95b1be497f1be0daa54b2fd5
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/ja/messages.json#sha256=da89ecc3f7b80916a6e2ef013eaa8500fdb03910a0374d07fa9eb324b1d4fbba
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/ko/messages.json#sha256=5dc588bece72f00832f60fe388ccdb9482be856e705a88dd6c32459d4bfbe436
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/pt_BR/messages.json#sha256=753b8ff03e8c0dc1859439a5395d3425d9cd3fe35674599d721d367fc81382fa
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/ru/messages.json#sha256=f8fd2bf9dc04e53666cfefe9e759eb78313aa4d81849cde366cc100c72ff77b3
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@ccabfccdcf0670aab97fc987ddbc274ac651dfdb/extension/_locales/zh_CN/messages.json#sha256=243896ae3bedff3561a5716e6a1a96bc75f27645017de0a84956cedc5400f9e9
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/YTKit-core.user.js#sha256=a991584dc80740d1656b8d1c33d09355b4f60ceb5e1e2f02e6f493fc63c58879
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/YTKit-features.user.js#sha256=7f8f031a946435112eb0f08f3fe915ebc41393b77494d75cbf395e0faefab086
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/YTKit-app.user.js#sha256=a6ac387100d197f2cd34cc9f33b3c6eed49e33aecae8b0189d9f638fe24cea6e
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/ar/messages.json#sha256=c3375b2ce858e176ba89aa3fe529cd6b1a8d2834221c3c2ba1b338e07971e1ae
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/de/messages.json#sha256=3f20f4d32f100c0195e146cb36f0e7efbfcab5599dc138dfaa95a411d3dc5a23
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/es/messages.json#sha256=ca34aabe8e4ea5818214d636b1139b7f666fa1b8cfe7d4188d6e848aa74cee7d
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/fr/messages.json#sha256=f13658813b0abaab72021a5c178a2fc6a9ca9770a468ebfa6573ee2987c080bf
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/it/messages.json#sha256=779725b57984e29077b650224a719c9387039dc85747eac72359ed2981c74343
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/ja/messages.json#sha256=2aa0524c8cf2efea194c25b9d032ea054bdd2aa5ea7677ce472470590913e0ce
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/ko/messages.json#sha256=646961005ff2344645bdb0c1f2052f67097da6cb21a6a8113976267ef08e5399
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/pt_BR/messages.json#sha256=f675938f422ff5e5367a802464a7b54dc7481603530024a334da55085f5741f3
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/ru/messages.json#sha256=3cf2b6786c3049a167e5770bf58c5f7fd001ac5d8c0acbcf12574f9fc8762a5d
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.124.0/extension/_locales/zh_CN/messages.json#sha256=e45735abf057c7b3e659b32d6b38c67cec53f5c77fbd4922714a8c270f527935
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.123.0",
+	"version": "4.124.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.123.0",
+		"version": "4.124.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -233,6 +233,7 @@ const ASTRA_DECK_BUILD = {
 		"core/diagnostic-log.js",
 		"core/external-api-health.js",
 		"core/regex-safety.js",
+		"core/chat-rules.js",
 		"core/predicate-sandbox.js",
 		"core/video-type.js",
 		"core/playability.js",
@@ -309,6 +310,7 @@ const ASTRA_DECK_BUILD = {
 		"features/auto-max-quality/index.js",
 		"features/youtube-keys/index.js",
 		"features/study-cards/index.js",
+		"features/chat-filter/index.js",
 		"features/shorts-controls/index.js",
 		"features/channel-length-sort/index.js",
 		"features/anti-translate/index.js",
@@ -402,6 +404,7 @@ const ASTRA_DECK_BUILD = {
 			"core/diagnostic-log.js",
 			"core/external-api-health.js",
 			"core/regex-safety.js",
+			"core/chat-rules.js",
 			"core/predicate-sandbox.js",
 			"core/video-type.js",
 			"core/playability.js",
@@ -471,6 +474,7 @@ const ASTRA_DECK_BUILD = {
 			"features/auto-max-quality/index.js",
 			"features/youtube-keys/index.js",
 			"features/study-cards/index.js",
+			"features/chat-filter/index.js",
 			"features/shorts-controls/index.js",
 			"features/channel-length-sort/index.js",
 			"features/anti-translate/index.js",
@@ -528,6 +532,8 @@ const ASTRA_DECK_BUILD = {
 			"core/styles.js",
 			"core/settings-schema.js",
 			"core/policy-profile.js",
+			"core/regex-safety.js",
+			"core/chat-rules.js",
 			"features/live-chat/index.js",
 			"live-chat.js"
 		],
@@ -1243,6 +1249,14 @@ const ASTRA_DECK_BUILD = {
 		"dwDailyLimitBlockMessage": "You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.",
 		"dwDailyLimitDismissButton": "Dismiss Until Tomorrow",
 		"dwDailyLimitHint": "Dismissing this reminder will keep it quiet until your next local day starts.",
+		"dwWeeklyLimitTitle": "Weekly Limit Reached",
+		"dwWeeklyLimitBadgeTpl": "{minutes} Min This Week",
+		"dwWeeklyLimitBlockMessage": "You have reached your {limit}-minute limit for this week. Videos stay paused until your next week starts.",
+		"dwWeeklyLimitHardHint": "This hard block resets when your next week starts.",
+		"dwWeeklyLimitMessageTplOne": "You have watched {minutes} minute this week. Take the rest of the day off, or come back tomorrow.",
+		"dwWeeklyLimitMessageTplOther": "You have watched {minutes} minutes this week. Take the rest of the day off, or come back tomorrow.",
+		"dwCapLockPendingTpl": "Your limits are locked. This change takes effect {time}.",
+		"dwCapLockPendingHintTpl": "Your change to these limits takes effect {time}.",
 		"dwDailyLimitLeaveButton": "Leave This Video",
 		"dwDailyLimitMessageTplOne": "You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.",
 		"dwDailyLimitMessageTplOther": "You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.",
@@ -1548,8 +1562,15 @@ const ASTRA_DECK_BUILD = {
 		"feature_chatHide_timestamps_name": "Timestamps",
 		"feature_chatHide_topFan_desc": "Hide fan/member badges",
 		"feature_chatHide_topFan_name": "Fan Badges",
-		"feature_chatKeywordFilter_desc": "Hide chat messages containing these words (comma-separated)",
-		"feature_chatKeywordFilter_name": "Chat Keyword Filter",
+		"feature_chatKeywordFilter_desc": "Hides chat messages that match a rule. Separate rules with commas or new lines. A word matches the message or the name, @name catches messages from someone or mentioning them, role: and type: pick people and kinds of message, and /pattern/i goes on its own line.",
+		"feature_chatKeywordFilter_name": "Chat Filter Rules",
+		"chatKeywordFilterPlaceholder": "spoiler\n@someone\ntype:sticker",
+		"chatRulesTextFormat": "Roles are member, moderator, owner and verified. Types are superchat, sticker and membership. A pattern needs a closing /, like /free gift/i.",
+		"feature_chatHighlightRules_name": "Chat Highlight Rules",
+		"feature_chatHighlightRules_desc": "Marks chat messages that match a rule instead of hiding them. Put your own @handle here to spot replies to you. The rules are written the same way as Chat Filter Rules.",
+		"chatHighlightRulesPlaceholder": "@yourhandle\nrole:moderator",
+		"feature_chatMembersOnly_name": "Members Only Chat",
+		"feature_chatMembersOnly_desc": "Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows.",
 		"feature_chatStyleComments_desc": "Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube's own buttons all stay.",
 		"feature_chatStyleComments_name": "Studio Comments",
 		"feature_chronologicalNotifications_desc": "Sort notifications chronologically (newest first)",
@@ -1743,6 +1764,15 @@ const ASTRA_DECK_BUILD = {
 		"feature_captionStudyCards_desc": "Adds Save line and Export buttons to the player controls. Save line keeps the caption line on screen, the second subtitle line when Dual Subtitles shows one, a link to that moment and a still of the frame. Export writes a CSV that Anki imports, with the stills in a ZIP to copy into Anki’s collection.media folder. Nothing leaves your browser.",
 		"feature_captionStudyCardFrames_name": "Save a Still with Each Card",
 		"feature_captionStudyCardFrames_desc": "Keeps a small picture of the video frame with each study card. The userscript saves text only.",
+		"feature_captionSoundCues_name": "Highlight Sound Cues in Captions",
+		"feature_captionSoundCues_desc": "Shows sound cues in brackets, like [Music] or (laughing), and lines with a music note in their own color and a smaller size, so they stand apart from speech. It goes by the brackets and notes, so it works in any caption language.",
+		"feature_captionSoundCues_search": "sound cues, captions, subtitles, music, brackets, sound effects, deaf, hard of hearing",
+		"feature_captionSoundCueBrackets_name": "Bracketed Cues",
+		"feature_captionSoundCueBrackets_desc": "Highlight cues in brackets, like [Applause] or (door slams).",
+		"feature_captionSoundCueBrackets_search": "brackets, applause, laughter, sound effects",
+		"feature_captionSoundCueMusic_name": "Music Lines",
+		"feature_captionSoundCueMusic_desc": "Highlight lines marked with a music note, like sung lyrics.",
+		"feature_captionSoundCueMusic_search": "music note, lyrics, singing, song",
 		"studyCardSave": "Save line as a study card",
 		"studyCardExport": "Export cards",
 		"studyCardExportCount": "Export {count} study cards",
@@ -1762,11 +1792,20 @@ const ASTRA_DECK_BUILD = {
 		"feature_dwDailyCapMin_desc": "How many minutes a day you want to watch before Astra Deck tells you, or 0 for no limit.",
 		"feature_dwDailyCapMin_name": "Daily Watch Limit",
 		"feature_dwDailyCapMin_search": "screen time, time limit, daily cap",
+		"feature_dwCapLockHours_desc": "Makes a looser change to your daily or weekly limit wait this many hours before it applies. That covers a higher limit or none, Snooze in place of Hard block, a shorter lock and turning Digital Wellbeing off. A stricter change applies right away.",
+		"feature_dwCapLockHours_name": "Lock My Limits",
+		"feature_dwCapLockHours_search": "lock, commitment, cooldown, delay, self control",
+		"feature_dwWeeklyCapMin_desc": "How many minutes a week you want to watch, or 0 for no weekly limit. It works like the daily limit and uses the same action. Weeks start on Sunday or Monday, the way your browser's language has it.",
+		"feature_dwWeeklyCapMin_name": "Weekly Watch Limit",
+		"feature_dwWeeklyCapMin_search": "weekly limit, weekly allowance, screen time, time limit",
 		"feature_dwDailyCapMode_desc": "Choose whether reaching the daily limit blocks videos until midnight or lets you snooze or dismiss it.",
 		"feature_dwDailyCapMode_name": "Daily Limit Action",
 		"feature_dwDimPage_desc": "Darkens the video and the page in small steps over the last five minutes before a break or a limit, so the reminder doesn't come out of nowhere. Text stays easy to read.",
 		"feature_dwDimPage_name": "Dim YouTube Before a Reminder",
 		"feature_dwDimPage_search": "darken screen, fade out, gradual reminder, wind down, grayscale, less jarring break reminder",
+		"feature_dwBlackScreenFirst_desc": "Fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on, it cuts to black without the fade.",
+		"feature_dwBlackScreenFirst_name": "Black Screen Before a Reminder",
+		"feature_dwBlackScreenFirst_search": "black screen, fade to black, blackout, pause cue, break reminder",
 		"feature_elementZapper_desc": "Click a shelf, panel, or promo to hide it, and keep hiding it.",
 		"feature_elementZapper_name": "Element Zapper",
 		"feature_enableCPU_Tamer_desc": "Reduce CPU usage by throttling background timers; in hidden tabs it also force-releases YouTube web locks and closes idle database connections",
@@ -2751,8 +2790,10 @@ const ASTRA_DECK_BUILD = {
 		"localSummaryButton": "Local Summary",
 		"localSummaryButtonHint": "Summarize this video from its captions",
 		"localSummaryKeyLinesNote": "No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They’re word for word, and the captions weren’t sent anywhere.",
+		"localSummaryKeyLinesTooLongNote": "The on-device AI model couldn’t hold this video’s captions, so Astra picked the lines that stand out instead. They’re word for word, and the captions weren’t sent anywhere.",
 		"localSummaryKeyLinesTitle": "Key lines",
 		"localSummaryLoading": "Reading the captions…",
+		"localSummaryPartProgressTpl": "Summarizing part {current} of {total}…",
 		"localSummaryTooShort": "The captions are too short to pick key lines from.",
 		"loopDisabledToast": "Loop disabled",
 		"loopEnabledToast": "Loop enabled",
@@ -3051,6 +3092,7 @@ const ASTRA_DECK_BUILD = {
 		"rangeChangeTpl": "{percent}% change",
 		"rangeDimTpl": "{percent}% dim",
 		"rangeMinutesTpl": "{count} min",
+		"rangeHoursTpl": "{count} hr",
 		"reactionSenderChooseOne": "Choose at least one available reaction.",
 		"reactionSenderCollapseAria": "Collapse panel",
 		"reactionSenderEmpty": "No reactions found. Open the reaction button, then refresh.",
@@ -3821,6 +3863,10 @@ const ASTRA_DECK_BUILD = {
 		"subscriptionGroupDeletedTplOther": "Deleted \"{group}\" and its {count} channels. Your subscriptions are not affected.",
 		"subscriptionGroupDialogTitle": "Name this group",
 		"subscriptionGroupEmpty": "No channels in this group yet. Choose Edit Channels to add some.",
+		"subscriptionGroupOneCreator": "One creator: show these channels under the group's name",
+		"subscriptionGroupOneCreatorOnTpl": "{group} now shows as one creator",
+		"subscriptionGroupOneCreatorOffTpl": "{group} shows each channel's own name again",
+		"subscriptionDigestCreatorTpl": "{shown} shown / one creator",
 		"subscriptionGroupNameAria": "Group name",
 		"subscriptionGroupNoVideos": "No videos visible in this group",
 		"subscriptionGroupPlaceholder": "e.g. Coding, Music, News",

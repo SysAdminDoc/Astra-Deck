@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.123.0
+// @version      4.124.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -854,7 +854,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.123.0';
+	const YTKIT_VERSION = '4.124.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -2711,6 +2711,10 @@ const STORAGE_KEYS = Object.freeze({
 	function isProgrammaticPlaybackRateChange() {
 		return Date.now() < programmaticRateUntil;
 	}
+	function isSilenceSpeedUp(video) {
+		const marked = Number(video?.getAttribute?.('data-ytkit-silence-rate'));
+		return marked > 0 && video.playbackRate === marked;
+	}
 	function isLiveStreamPlaying() {
 		if (document.querySelector('#movie_player.ytp-live')) return true;
 		const badge = document.querySelector('#movie_player .ytp-live-badge');
@@ -3181,6 +3185,8 @@ const STORAGE_KEYS = Object.freeze({
 				'emoji', 'topFan', 'superChats', 'levelUp', 'bots', 'modeNotices'
 			],
 			chatKeywordFilter: '',
+			chatHighlightRules: '',
+			chatMembersOnly: false,
 			hiddenActionButtonsManager: true,
 			hiddenActionButtons: [
 				'like', 'share', 'ask', 'clip',
@@ -3479,8 +3485,13 @@ const STORAGE_KEYS = Object.freeze({
 			dwBreakIntervalMin: 30,
 			dwDailyCapMin: 0,
 			dwDailyCapMode: 'snooze',
+			dwWeeklyCapMin: 0,
+			dwCapLockHours: 0,
 			dwDimPage: false,
+			dwBlackScreenFirst: false,
 			dwWatchTimeToday: { date: '', seconds: 0 },
+			dwWatchTimeWeek: { week: '', seconds: 0 },
+			_dwCapLock: {},
 			shortsDailyLimitMin: 0,
 			shortsDailyLimitMode: 'hard',
 			shortsWatchTimeToday: { date: '', seconds: 0, snoozeUntil: 0 },
@@ -3642,6 +3653,9 @@ const STORAGE_KEYS = Object.freeze({
 			captionStudyMode: false,
 			captionStudyCards: false,
 			captionStudyCardFrames: true,
+			captionSoundCues: false,
+			captionSoundCueBrackets: true,
+			captionSoundCueMusic: true,
 			subtitleStyling: false,
 			subStyleFontSize: 100,
 			subStyleFontFamily: 'default',
@@ -4404,19 +4418,21 @@ const STORAGE_KEYS = Object.freeze({
 				delete importedData.aiSummaryArtifactsData;
 				const extraDomainWrites = this._extraDomainWrites(importedData);
 				if (importedData.exportVersion >= 3) {
+					const carries = (key) => Object.prototype.hasOwnProperty.call(importedData, key);
+					const carriesHidden = Array.isArray(importedData.hiddenVideos) || Array.isArray(importedData.filteredVideoPosts);
 					settings = this._sanitize(importedData.settings || {});
-					rawHiddenVideos = getImportedFilteredVideoPosts(importedData);
+					rawHiddenVideos = carriesHidden ? getImportedFilteredVideoPosts(importedData) : null;
 					rawAllowedVideos = importedData.allowedVideos;
 					rawMarkedWatchedVideos = importedData.markedWatchedVideos;
 					rawBlockedChannels = importedData.blockedChannels;
 					rawAllowedChannels = importedData.allowedChannels;
 					rawBookmarks = importedData.bookmarks;
-					hiddenVideos = sanitizeImportedHiddenVideos(rawHiddenVideos);
-					allowedVideos = sanitizeImportedVideoIdList(rawAllowedVideos, IMPORT_LIMITS.allowedVideos);
-					markedWatchedVideos = sanitizeImportedMarkedWatchedVideos(rawMarkedWatchedVideos);
-					blockedChannels = sanitizeImportedBlockedChannels(rawBlockedChannels);
-					allowedChannels = sanitizeImportedAllowedChannels(rawAllowedChannels);
-					bookmarks = sanitizeImportedBookmarks(rawBookmarks);
+					hiddenVideos = carriesHidden ? sanitizeImportedHiddenVideos(rawHiddenVideos) : null;
+					allowedVideos = carries('allowedVideos') ? sanitizeImportedVideoIdList(rawAllowedVideos, IMPORT_LIMITS.allowedVideos) : null;
+					markedWatchedVideos = carries('markedWatchedVideos') ? sanitizeImportedMarkedWatchedVideos(rawMarkedWatchedVideos) : null;
+					blockedChannels = carries('blockedChannels') ? sanitizeImportedBlockedChannels(rawBlockedChannels) : null;
+					allowedChannels = carries('allowedChannels') ? sanitizeImportedAllowedChannels(rawAllowedChannels) : null;
+					bookmarks = carries('bookmarks') ? sanitizeImportedBookmarks(rawBookmarks) : null;
 				} else if (importedData.exportVersion >= 2) {
 					settings = this._sanitize(importedData.settings || {});
 					rawHiddenVideos = getImportedFilteredVideoPosts(importedData);
@@ -4579,6 +4595,7 @@ const STORAGE_KEYS = Object.freeze({
 				return {
 					ok: true,
 					summary,
+					replacedKeys: Object.keys(extraDomainWrites),
 					heldInMemory,
 					message: heldInMemory
 						? `${message} ${t('privateImportHeldNotice', 'This is a private window, so imported history, Watch Feed and bookmarks last only until you close it.')}`
@@ -4732,7 +4749,8 @@ const STORAGE_KEYS = Object.freeze({
 			return {
 				ok: true,
 				message: t('statusSettingsImportUndone', 'Import undone. Previous settings and local data restored.'),
-				restored: outcome.restored
+				restored: outcome.restored,
+				replacedKeys: Object.keys(outcome.restored?.extraDomains || {})
 			};
 		},
 		importYouTubeTakeoutWatchHistory(jsonString) {
@@ -4867,7 +4885,9 @@ const STORAGE_KEYS = Object.freeze({
 			'_reactionSpammerAck',
 			'_profileSwitchPair',
 			'profileSwitchButton',
-			'dwWatchTimeToday'
+			'dwWatchTimeToday',
+			'dwWatchTimeWeek',
+			'_dwCapLock'
 		]);
 	}
 	function getProfileSecretKeys() {
@@ -5236,7 +5256,7 @@ const STORAGE_KEYS = Object.freeze({
 	function shouldFeatureBeActive(feature, settings = appState.settings || {}, page = appState.currentPage || getCurrentPage()) {
 		if (!feature || feature._arrayKey) return false;
 		if (isRetiredCommentFeature(feature)) return false;
-		if (!isFeatureEnabledInSettings(feature, settings)) return false;
+		if (!isFeatureEnabledInSettings(feature, settings) && feature.holdsOn?.(settings) !== true) return false;
 		if (getFeatureDisableNotice(feature.id)) return false;
 		if (globalThis.YTKitFeatures?.otherCopies?.current?.isStandingBy(feature.id)) return false;
 		if (feature.pages && !feature.pages.includes(page)) return false;
@@ -6209,7 +6229,8 @@ const STORAGE_KEYS = Object.freeze({
 		if (filteredChanges[STORAGE_KEYS.watchTime]) {
 			const tracker = getFeatureById('watchTimeTracker');
 			if (tracker?._invalidateStatsCache) {
-				const isWatchTimeImport = typeof source === 'string' && source.startsWith('takeout-');
+				const isWatchTimeImport = typeof source === 'string'
+					&& (source.startsWith('takeout-') || source === 'import' || source === 'import-undo');
 				tracker._invalidateStatsCache(
 					filteredChanges[STORAGE_KEYS.watchTime].newValue,
 					{ discardPending: isWatchTimeImport }
@@ -8513,17 +8534,24 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Live Chat',
 			icon: 'sparkles'
 		}),
-		{
+		...(globalThis.YTKitFeatures?.chatFilter?.createChatFilterFeatures?.({
+			t,
+			getSettings: () => appState.settings,
+			isLiveChatPath,
+			addMutationRule,
+			removeMutationRule,
+			injectStyle
+		}) || [{
 			id: 'chatKeywordFilter',
-			name: t('feature_chatKeywordFilter_name', 'Chat Keyword Filter'),
-			description: t('feature_chatKeywordFilter_desc', 'Hide chat messages containing these words (comma-separated)'),
+			name: t('feature_chatKeywordFilter_name', 'Chat Filter Rules'),
 			group: 'Live Chat',
 			icon: 'filter',
 			type: 'textarea',
 			settingKey: 'chatKeywordFilter',
-			init() { addMutationRule(this.id, applyKeywordFilter); },
-			destroy() { removeMutationRule(this.id); }
-		},
+			_moduleUnavailable: true,
+			init() { DebugManager.log('ChatFilter', 'Feature module unavailable'); },
+			destroy() {}
+		}]),
 		{
 			id: 'hiddenActionButtonsManager',
 			name: t('feature_hiddenActionButtonsManager_name', 'Hide Action Buttons'),
@@ -11286,7 +11314,7 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._activeIsLive || isLiveStreamPlaying()) return;
 				if (!channelId) return;
 				const video = getMainVideoElement();
-				if (!video) return;
+				if (!video || isSilenceSpeedUp(video)) return;
 				const speeds = this._getSpeeds();
 				if (video.playbackRate === 1) {
 					if (!Object.prototype.hasOwnProperty.call(speeds, channelId)) return;
@@ -11317,7 +11345,7 @@ const STORAGE_KEYS = Object.freeze({
 					document.addEventListener(type, this._inputHandler, { capture: true, passive: true });
 				}
 				this._rateHandler = () => {
-					if (isProgrammaticPlaybackRateChange()) return;
+					if (isProgrammaticPlaybackRateChange() || isSilenceSpeedUp(getMainVideoElement())) return;
 					if (isLiveStreamPlaying()) {
 						this._activeIsLive = true;
 						return;
@@ -22305,6 +22333,7 @@ const STORAGE_KEYS = Object.freeze({
 			settingsManager,
 			DebugManager,
 			injectStyle,
+			showToast,
 			t
 		}) || {
 			id: 'digitalWellbeing',
@@ -22370,6 +22399,7 @@ const STORAGE_KEYS = Object.freeze({
 			destroy() {}
 		},
 		...[globalThis.YTKitFeatures?.digitalWellbeing?.createDailyCapModeSetting?.({ t })].filter(Boolean),
+		...(globalThis.YTKitFeatures?.digitalWellbeing?.createCapLockSettings?.({ t }) || []),
 		{
 			id: 'shortsDailyLimitMode',
 			name: t('feature_shortsDailyLimitMode_name', 'Shorts Limit Action'),
@@ -22397,6 +22427,7 @@ const STORAGE_KEYS = Object.freeze({
 			init() {},
 			destroy() {}
 		},
+		...[globalThis.YTKitFeatures?.digitalWellbeing?.createBlackScreenSetting?.({ t })].filter(Boolean),
 		{
 			id: 'subtitleDownload',
 			name: t('feature_subtitleDownload_name', 'Subtitle Download (SRT)'),
@@ -23987,6 +24018,12 @@ const STORAGE_KEYS = Object.freeze({
 			init() {},
 			destroy() {}
 		}]),
+		...(globalThis.YTKitFeatures?.subtitles?.createSoundCueFeatures?.({
+			appState,
+			injectStyle,
+			getFeatureById,
+			t
+		}) || []),
 		...(globalThis.YTKitFeatures?.studyCards?.createStudyCardsFeatures?.({
 			pages: [PageTypes.WATCH],
 			addNavigateRule,
@@ -26246,10 +26283,16 @@ const STORAGE_KEYS = Object.freeze({
 				this._saveBtn?.setAttribute('aria-expanded', 'false');
 				if (returnFocus && this._saveBtn && !this._saveBtn.hidden) this._saveBtn.focus?.();
 			},
-			async _saveToPlaylist(target, ids) {
+			async _saveToPlaylist(target, pickedIds) {
 				this._closePlaylistMenu(true);
 				const session = this._innertubeSession();
 				if (this._saveRunning || !session) return;
+				this._dropStalePicks(true);
+				const ids = pickedIds.filter(id => this._selected?.has(id));
+				if (!ids.length) {
+					showToast(t('bulkScrubSelectFirst', 'Pick some videos first.'), '#6b7280');
+					return;
+				}
 				const token = this._lifecycleToken;
 				this._saveRunning = true;
 				this._setSaveBusy(true);
@@ -28195,7 +28238,7 @@ const STORAGE_KEYS = Object.freeze({
 				if (identity.provider !== 'chrome-on-device') {
 					this._destroySession();
 					const { context, prompt } = build(globalThis.YTKitCore?.displayLanguage?.());
-					return { context, response: await this._callProvider(prompt) };
+					return { context, response: await this._callProvider(prompt, transcript.videoId, signal) };
 				}
 				const sizes = [32000, 16000, 8000];
 				let forgot = false;
@@ -28225,7 +28268,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				throw this._localAiError('LOCAL_AI_TOO_LONG', refusal);
 			},
-			async _callProvider(prompt) {
+			async _callProvider(prompt, videoId, signal) {
 				const remote = getFeatureById('aiVideoSummary');
 				if (!remote?._requestByoHostAccess || !remote?._callLLM) {
 					const error = new Error('The configured provider lane is unavailable in this build.');
@@ -28233,6 +28276,7 @@ const STORAGE_KEYS = Object.freeze({
 					throw error;
 				}
 				await remote._requestByoHostAccess(this.id);
+				assertCurrentTranscriptRequest(videoId, signal);
 				return remote._callLLM(prompt);
 			},
 			async _askQuestion() {
@@ -28876,7 +28920,7 @@ const STORAGE_KEYS = Object.freeze({
 						});
 						afterKey = result.afterKey;
 						done = result.done;
-						if (!done) await new Promise((resolve) => setTimeout(resolve, 0));
+						if (!done) await helpers.yieldToMain();
 					}
 					helpers.throwIfAborted(signal);
 					await new Promise((resolve, reject) => {
@@ -30159,52 +30203,12 @@ const STORAGE_KEYS = Object.freeze({
 			if (msg.dataset.ytkitBotChecked === fingerprint) return;
 			msg.dataset.ytkitBotChecked = fingerprint;
 			const authorName = msg.querySelector('#author-name')?.textContent.toLowerCase() || '';
-			if (authorName.includes('bot')) {
+			if (globalThis.YTKitCore?.chatRules?.isLikelyBotName?.(authorName)) {
 				msg.style.display = 'none';
 				msg.classList.add('yt-suite-hidden-bot');
 			} else if (msg.classList.contains('yt-suite-hidden-bot')) {
 				msg.style.display = '';
 				msg.classList.remove('yt-suite-hidden-bot');
-			}
-		});
-	}
-	let _lastKeywordHash = '';
-	function applyKeywordFilter() {
-		const path = window.location.pathname;
-		if (!isLiveChatPath(path)) return;
-		const keywordsRaw = appState.settings.chatKeywordFilter;
-		const currentHash = keywordsRaw || '';
-		if (currentHash !== _lastKeywordHash) {
-			_lastKeywordHash = currentHash;
-			document.querySelectorAll('yt-live-chat-text-message-renderer[data-ytkit-kw-checked]').forEach(el => {
-				delete el.dataset.ytkitKwChecked;
-			});
-		}
-		const messages = document.querySelectorAll('yt-live-chat-text-message-renderer');
-		if (!keywordsRaw || !keywordsRaw.trim()) {
-			messages.forEach(el => {
-				el.dataset.ytkitKwChecked = liveChatMessageFingerprint(el);
-				if (el.classList.contains('yt-suite-hidden-keyword')) {
-					el.style.display = '';
-					el.classList.remove('yt-suite-hidden-keyword');
-				}
-			});
-			return;
-		}
-		const keywords = keywordsRaw.toLowerCase().split(',').map(k => k.trim()).filter(Boolean);
-		messages.forEach(msg => {
-			const fingerprint = liveChatMessageFingerprint(msg);
-			if (msg.dataset.ytkitKwChecked === fingerprint) return;
-			msg.dataset.ytkitKwChecked = fingerprint;
-			const messageText = msg.querySelector('#message')?.textContent.toLowerCase() || '';
-			const authorText = msg.querySelector('#author-name')?.textContent.toLowerCase() || '';
-			const shouldHide = keywords.some(k => messageText.includes(k) || authorText.includes(k));
-			if (shouldHide) {
-				msg.style.display = 'none';
-				msg.classList.add('yt-suite-hidden-keyword');
-			} else if (msg.classList.contains('yt-suite-hidden-keyword')) {
-				msg.style.display = '';
-				msg.classList.remove('yt-suite-hidden-keyword');
 			}
 		});
 	}
@@ -30784,7 +30788,7 @@ const STORAGE_KEYS = Object.freeze({
 		if (isLiveChatFrame()) {
 			const CHAT_FEATURE_IDS = new Set([
 				'hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer',
-				'chatKeywordFilter', 'hideAiSummary', 'defaultToLiveChat'
+				'chatKeywordFilter', 'chatHighlightRules', 'chatMembersOnly', 'hideAiSummary', 'defaultToLiveChat'
 			]);
 			const chatFeatures = features.filter(f =>
 				CHAT_FEATURE_IDS.has(f.id) || CHAT_FEATURE_IDS.has(f.parentId)

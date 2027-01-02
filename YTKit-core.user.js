@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.123.0
+// @version      4.124.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -6225,7 +6225,23 @@ __astraDeckRegistry["core/regex-safety.js"] = function (globalThis, self, window
 		let openEndedQuantifiers = 0;
 		for (let qi = 0; qi < pattern.length; qi += 1) {
 			const qc = pattern[qi];
-			if (qc === '\\') { qi += 1; continue; }
+			if (qc === '\\') {
+				const escaped = pattern[qi + 1];
+				let end = -1;
+				if (escaped >= '1' && escaped <= '9') {
+					end = qi + 2;
+					while (end < pattern.length && pattern[end] >= '0' && pattern[end] <= '9') end += 1;
+				} else if (escaped === 'k' && pattern[qi + 2] === '<') {
+					const close = pattern.indexOf('>', qi + 3);
+					if (close !== -1) end = close + 1;
+				}
+				if (end === -1) { qi += 1; continue; }
+				const after = pattern[end];
+				if (after === '+' || after === '*' || /^\{\d+,\}/.test(pattern.slice(end))) return true;
+				openEndedQuantifiers += 2;
+				qi = end - 1;
+				continue;
+			}
 			if (qc === '[') {
 				while (qi < pattern.length && pattern[qi] !== ']') {
 					if (pattern[qi] === '\\') qi += 1;
@@ -6274,6 +6290,232 @@ __astraDeckRegistry["core/regex-safety.js"] = function (globalThis, self, window
 	Object.assign(core, { MAX_REGEX_SOURCE, hasUnsafeRegexQuantifiers });
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = { MAX_REGEX_SOURCE, hasUnsafeRegexQuantifiers };
+	}
+})();
+};
+__astraDeckRegistry["core/chat-rules.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(() => {
+	'use strict';
+	const core = globalThis.YTKitCore || (globalThis.YTKitCore = {});
+	if (core.chatRules) return;
+	const ROLE_NAMES = Object.freeze(['member', 'moderator', 'owner', 'verified']);
+	const ROLE_ALIASES = Object.freeze({ mod: 'moderator' });
+	const TYPE_NAMES = Object.freeze(['superchat', 'sticker', 'membership']);
+	const ROW_TYPES = Object.freeze({
+		'yt-live-chat-text-message-renderer': 'text',
+		'yt-live-chat-paid-message-renderer': 'superchat',
+		'yt-live-chat-paid-sticker-renderer': 'sticker',
+		'yt-live-chat-membership-item-renderer': 'membership',
+		'ytd-sponsorships-live-chat-gift-purchase-announcement-renderer': 'membership',
+		'ytd-sponsorships-live-chat-gift-redemption-announcement-renderer': 'membership'
+	});
+	const ROW_SELECTOR = Object.keys(ROW_TYPES).join(', ');
+	const BADGE_SELECTOR = 'yt-live-chat-author-badge-renderer[type]';
+	const NAME_ROLE_CLASSES = Object.freeze(['member', 'moderator', 'owner']);
+	const HIGHLIGHT_ATTRIBUTE = 'data-ytkit-chat-highlight';
+	const MAX_TEXT = 300;
+	const MAX_AUTHOR = 120;
+	const HANDLE_CHAR = /[\p{L}\p{N}_.\-]/u;
+	const REGEX_ENTRY = /^\/(.+)\/([gimsuy]*)$/;
+	const HIGHLIGHT_CSS = `[${HIGHLIGHT_ATTRIBUTE}]{background-color:rgba(var(--ytkit-accent-rgb,167,139,250),0.18)!important;box-shadow:inset 3px 0 0 var(--ytkit-accent,#a78bfa)!important}html[dir="rtl"] [${HIGHLIGHT_ATTRIBUTE}]{box-shadow:inset -3px 0 0 var(--ytkit-accent,#a78bfa)!important}@media (forced-colors:active){[${HIGHLIGHT_ATTRIBUTE}]{outline:2px solid Highlight;outline-offset:-2px;box-shadow:none!important}}`;
+	function splitEntries(text) {
+		const entries = [];
+		for (const rawLine of String(text ?? '').split(/\r?\n/)) {
+			const line = rawLine.trim();
+			if (!line) continue;
+			if (line.startsWith('/')) {
+				entries.push(line);
+				continue;
+			}
+			for (const part of line.split(',')) {
+				const entry = part.trim();
+				if (entry) entries.push(entry);
+			}
+		}
+		return entries;
+	}
+	function compileRegex(entry) {
+		const match = entry.match(REGEX_ENTRY);
+		if (!match) return null;
+		const unsafe = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+		if (typeof unsafe !== 'function' || unsafe(match[1])) return null;
+		try { return new RegExp(match[1], match[2].replace(/[gy]/g, '')); } catch (_) { return null; }
+	}
+	function compileEntry(entry) {
+		const text = String(entry || '').trim();
+		if (!text) return null;
+		if (text.startsWith('/')) {
+			const regex = compileRegex(text);
+			return regex ? { kind: 'regex', regex } : null;
+		}
+		const prefixed = text.match(/^(role|type)\s*:\s*(.*)$/i);
+		if (prefixed) {
+			const name = prefixed[2].trim().toLowerCase();
+			if (prefixed[1].toLowerCase() === 'role') {
+				const role = ROLE_ALIASES[name] || name;
+				return ROLE_NAMES.includes(role) ? { kind: 'role', value: role } : null;
+			}
+			return TYPE_NAMES.includes(name) ? { kind: 'type', value: name } : null;
+		}
+		if (text.startsWith('@')) {
+			const handle = text.replace(/^@+/, '').trim().toLowerCase();
+			return handle ? { kind: 'person', value: handle } : null;
+		}
+		return { kind: 'word', value: text.toLowerCase() };
+	}
+	function compileList(text) {
+		const rules = [];
+		const unusable = [];
+		for (const entry of splitEntries(text)) {
+			const rule = compileEntry(entry);
+			if (rule) rules.push(rule); else unusable.push(entry);
+		}
+		return { rules, unusable };
+	}
+	function unusableEntries(text) {
+		return compileList(text).unusable;
+	}
+	function hashText(text) {
+		let hash = 5381;
+		for (let i = 0; i < text.length; i += 1) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+		return hash;
+	}
+	const compiledCache = { source: null, value: null };
+	function compileSettings(settings = {}) {
+		const hideSource = String(settings?.chatKeywordFilter ?? '');
+		const highlightSource = String(settings?.chatHighlightRules ?? '');
+		const membersOnly = settings?.chatMembersOnly === true;
+		const source = [membersOnly ? 1 : 0, hideSource, highlightSource].join('\u0000');
+		if (compiledCache.source === source) return compiledCache.value;
+		const hide = compileList(hideSource).rules;
+		const highlight = compileList(highlightSource).rules;
+		const value = Object.freeze({
+			hide,
+			highlight,
+			membersOnly,
+			needsRoles: membersOnly || [...hide, ...highlight].some((rule) => rule.kind === 'role'),
+			active: membersOnly || hide.length > 0 || highlight.length > 0,
+			key: String(hashText(source))
+		});
+		compiledCache.source = source;
+		compiledCache.value = value;
+		return value;
+	}
+	function tagOf(row) {
+		return String(row?.tagName || row?.localName || '').toLowerCase();
+	}
+	function rowType(row) {
+		return ROW_TYPES[tagOf(row)] || 'text';
+	}
+	function readRoles(row) {
+		const roles = new Set();
+		const authorType = String(row?.getAttribute?.('author-type') || '').trim().toLowerCase();
+		if (ROLE_NAMES.includes(authorType)) roles.add(authorType);
+		const name = row?.querySelector?.('#author-name');
+		for (const role of NAME_ROLE_CLASSES) {
+			if (name?.classList?.contains?.(role)) roles.add(role);
+		}
+		for (const badge of row?.querySelectorAll?.(BADGE_SELECTOR) || []) {
+			const type = String(badge?.getAttribute?.('type') || '').trim().toLowerCase();
+			if (ROLE_NAMES.includes(type)) roles.add(type);
+		}
+		if (tagOf(row) === 'yt-live-chat-membership-item-renderer') roles.add('member');
+		return [...roles].sort();
+	}
+	function readMessage(element, depth = 0) {
+		if (!element) return '';
+		if (typeof element.querySelector === 'function' && !element.querySelector('img')) {
+			return String(element.textContent || '');
+		}
+		const nodes = element.childNodes;
+		if (!nodes || typeof nodes.length !== 'number' || depth > 6) return String(element.textContent || '');
+		let text = '';
+		for (const node of nodes) {
+			if (node.nodeType === 3) text += node.nodeValue ?? node.textContent ?? '';
+			else if (tagOf(node) === 'img') text += ` ${node.getAttribute?.('alt') || ''} `;
+			else if (node.nodeType === 1) text += readMessage(node, depth + 1);
+		}
+		return text;
+	}
+	function readText(row) {
+		const subtext = rowType(row) === 'membership'
+			? readMessage(row?.querySelector?.('#header-subtext'))
+			: '';
+		const message = readMessage(row?.querySelector?.('#message'));
+		return `${subtext} ${message}`.replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT).toLowerCase();
+	}
+	function readRow(row, compiled = null) {
+		const author = String(row?.querySelector?.('#author-name')?.textContent || '')
+			.replace(/\s+/g, ' ').trim().slice(0, MAX_AUTHOR).toLowerCase();
+		return {
+			type: rowType(row),
+			author,
+			handle: author.replace(/^@+/, ''),
+			text: readText(row),
+			roles: compiled && !compiled.needsRoles ? [] : readRoles(row)
+		};
+	}
+	function rowFingerprint(info, compiled) {
+		return String(hashText([
+			compiled?.key || '', info.type, info.roles.join(','), info.author, info.text
+		].join('\u0000')));
+	}
+	function isLikelyBotName(author) {
+		return /\bbot\b|bot$/.test(String(author || '').toLowerCase());
+	}
+	function mentions(text, handle) {
+		const needle = `@${handle}`;
+		let from = 0;
+		for (;;) {
+			const at = text.indexOf(needle, from);
+			if (at < 0) return false;
+			const next = text[at + needle.length];
+			if (next === undefined || !HANDLE_CHAR.test(next)) return true;
+			from = at + 1;
+		}
+	}
+	function ruleMatches(rule, info) {
+		switch (rule?.kind) {
+			case 'word': return info.text.includes(rule.value) || info.author.includes(rule.value);
+			case 'person': return info.handle === rule.value || mentions(info.text, rule.value);
+			case 'role': return info.roles.includes(rule.value);
+			case 'type': return info.type === rule.value;
+			case 'regex':
+				try { return rule.regex.test(info.text) || rule.regex.test(info.author); } catch (_) { return false; }
+			default: return false;
+		}
+	}
+	function inMemberView(info) {
+		if (info.type !== 'text') return true;
+		return info.roles.some((role) => role === 'member' || role === 'moderator' || role === 'owner');
+	}
+	function judgeRow(info, compiled) {
+		if (!compiled?.active) return '';
+		if (compiled.hide.some((rule) => ruleMatches(rule, info))) return 'hide';
+		if (compiled.membersOnly && !inMemberView(info)) return 'members';
+		return compiled.highlight.some((rule) => ruleMatches(rule, info)) ? 'highlight' : '';
+	}
+	const chatRules = Object.freeze({
+		HIGHLIGHT_ATTRIBUTE,
+		HIGHLIGHT_CSS,
+		ROLE_NAMES,
+		ROW_SELECTOR,
+		ROW_TYPES,
+		TYPE_NAMES,
+		compileEntry,
+		compileSettings,
+		isLikelyBotName,
+		judgeRow,
+		readRow,
+		rowFingerprint,
+		ruleMatches,
+		splitEntries,
+		unusableEntries
+	});
+	Object.assign(core, { chatRules });
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = chatRules;
 	}
 })();
 };
@@ -8482,6 +8724,11 @@ __astraDeckRegistry["core/transcript-index.js"] = function (globalThis, self, wi
 			byteUsage: bytes / maxBytes
 		};
 	}
+	function yieldToMain() {
+		const scheduler = globalThis.scheduler;
+		if (typeof scheduler?.yield === 'function') return scheduler.yield();
+		return new Promise((resolve) => setTimeout(resolve, 0));
+	}
 	async function scanTranscriptRecordsChunked(records, query, options = {}) {
 		const normalizedQuery = normalizeSearchQuery(query);
 		if (normalizedQuery.length < 3) return [];
@@ -8490,7 +8737,7 @@ __astraDeckRegistry["core/transcript-index.js"] = function (globalThis, self, wi
 		const maxHits = Math.max(1, Math.min(200, Number(options.maxHits) || 200));
 		const yieldControl = typeof options.yieldControl === 'function'
 			? options.yieldControl
-			: () => new Promise((resolve) => setTimeout(resolve, 0));
+			: yieldToMain;
 		const onChunk = typeof options.onChunk === 'function' ? options.onChunk : () => {};
 		const hits = [];
 		let chunkBytes = 0;
@@ -8534,7 +8781,8 @@ __astraDeckRegistry["core/transcript-index.js"] = function (globalThis, self, wi
 		estimateRecordBytes,
 		planTranscriptEviction,
 		summarizeTranscriptIndex,
-		scanTranscriptRecordsChunked
+		scanTranscriptRecordsChunked,
+		yieldToMain
 	});
 })();
 };
@@ -14964,6 +15212,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "hiddenChatElementsManager", category: "live-chat", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenChatElements", category: "live-chat", type: "array", defaultValue: ["header","menu","popout","timestamps","polls","ticker","leaderboard","support","banner","emoji","topFan","superChats","levelUp","bots","modeNotices"], knownValues: Object.freeze(["header","menu","popout","reactions","timestamps","polls","ticker","leaderboard","support","banner","emoji","topFan","superChats","levelUp","bots","modeNotices"]), risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "chatKeywordFilter", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "chatHighlightRules", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "chatMembersOnly", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "hiddenActionButtonsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenActionButtons", category: "watch-player", type: "array", defaultValue: ["like","share","ask","clip","thanks","save","sponsor","moreActions"], knownValues: Object.freeze(["like","dislike","share","ask","clip","thanks","save","sponsor","moreActions"]), risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenPlayerControlsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -15253,8 +15503,13 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "dwBreakIntervalMin", category: "research-ai", type: "number", defaultValue: 30, min: 0, max: 1440, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "dwDailyCapMin", category: "research-ai", type: "number", defaultValue: 0, min: 0, max: 1440, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "dwDailyCapMode", category: "research-ai", type: "string", defaultValue: "snooze", enum: ["hard", "snooze"], risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.119.0" }),
+	Object.freeze({ key: "dwWeeklyCapMin", category: "research-ai", type: "number", defaultValue: 0, min: 0, max: 10080, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "dwCapLockHours", category: "research-ai", type: "number", defaultValue: 0, min: 0, max: 168, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "dwDimPage", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.115.0" }),
+	Object.freeze({ key: "dwBlackScreenFirst", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "dwWatchTimeToday", category: "research-ai", type: "object", defaultValue: {"date":"","seconds":0}, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "dwWatchTimeWeek", category: "research-ai", type: "object", defaultValue: {"week":"","seconds":0}, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "_dwCapLock", category: "research-ai", type: "object", defaultValue: {}, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: false, destroyRequired: false, internal: true, since: "4.124.0" }),
 	Object.freeze({ key: "shortsDailyLimitMin", category: "research-ai", type: "number", defaultValue: 0, min: 0, max: 1440, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "shortsDailyLimitMode", category: "research-ai", type: "string", defaultValue: "hard", enum: ["hard", "snooze"], risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "shortsWatchTimeToday", category: "research-ai", type: "object", defaultValue: {"date":"","seconds":0,"snoozeUntil":0}, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.51.1" }),
@@ -15386,6 +15641,9 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "captionStudyMode", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
 	Object.freeze({ key: "captionStudyCards", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
 	Object.freeze({ key: "captionStudyCardFrames", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
+	Object.freeze({ key: "captionSoundCues", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "captionSoundCueBrackets", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "captionSoundCueMusic", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "subtitleStyling", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleFontSize", category: "subtitles", type: "number", defaultValue: 100, min: 50, max: 300, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleFontFamily", category: "subtitles", type: "string", defaultValue: "default", enum: Object.freeze(["default","sans","serif","mono","YouTube Sans"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
@@ -23099,12 +23357,15 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 	const REACTION_STATE_KEY = 'ytkitReactionSpammerState';
 	const PREMIUM_ATTRIBUTE = 'data-ytkit-livechat-premium';
 	const RUNTIME_ATTRIBUTE = 'data-ytkit-live-chat-runtime';
+	const HIGHLIGHT_ATTRIBUTE = 'data-ytkit-chat-highlight';
 	const CHAT_FEATURE_IDS = Object.freeze([
 		'hideLiveChatEngagement',
 		'premiumLiveChat',
 		'hiddenChatElementsManager',
 		'reactionSpammer',
 		'chatKeywordFilter',
+		'chatHighlightRules',
+		'chatMembersOnly',
 		'defaultToLiveChat'
 	]);
 	const CHAT_VIEW_ITEMS_SELECTOR = '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint';
@@ -23143,6 +23404,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		reactionSpammer: false,
 		reactionSpammerMinIntervalMs: 500,
 		chatKeywordFilter: '',
+		chatHighlightRules: '',
+		chatMembersOnly: false,
 		defaultToLiveChat: false,
 		safeStoreProfile: true,
 		githubFullProfile: false
@@ -23160,6 +23423,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			findSettingEntry: schemaApi.findSettingEntry
 		});
 		const injectStyle = options.injectStyle || core.injectStyle;
+		const chatRules = options.chatRules || core.chatRules || scope.YTKitCore?.chatRules || null;
 		const translate = typeof options.t === 'function'
 			? options.t
 			: (typeof core.t === 'function' ? core.t : null);
@@ -23256,30 +23520,36 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				});
 		}
 		function restoreFilteredMessages() {
-			doc.querySelectorAll('[data-ytkit-chat-filtered="1"]').forEach((message) => {
-				message.style.display = message.dataset.ytkitChatFilterDisplay || '';
+			const marked = `[data-ytkit-chat-filtered="1"], [data-ytkit-chat-filter-signature], [${HIGHLIGHT_ATTRIBUTE}]`;
+			doc.querySelectorAll(marked).forEach((message) => {
+				if (message.dataset?.ytkitChatFiltered === '1') {
+					message.style.display = message.dataset.ytkitChatFilterDisplay || '';
+				}
 				delete message.dataset.ytkitChatFiltered;
 				delete message.dataset.ytkitChatFilterDisplay;
 				delete message.dataset.ytkitChatFilterReason;
 				delete message.dataset.ytkitChatFilterSignature;
+				message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
 			});
 		}
 		function scanMessageFilters() {
+			if (!chatRules) return;
 			const hidden = settings.hiddenChatElementsManager && Array.isArray(settings.hiddenChatElements)
 				? settings.hiddenChatElements
 				: [];
 			const hideBots = hidden.includes('bots');
-			const keywords = String(settings.chatKeywordFilter || '').toLowerCase()
-				.split(',').map((value) => value.trim()).filter(Boolean);
-			const settingsSignature = `${hideBots}:${keywords.join('|')}`;
-			doc.querySelectorAll('yt-live-chat-text-message-renderer').forEach((message) => {
-				const author = message.querySelector?.('#author-name')?.textContent?.toLowerCase() || '';
-				const text = message.querySelector?.('#message')?.textContent?.toLowerCase() || '';
-				const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text}`;
+			const compiled = chatRules.compileSettings(settings);
+			if (!hideBots && !compiled.active) return;
+			const settingsSignature = `${hideBots ? 1 : 0}:${compiled.key}`;
+			doc.querySelectorAll(chatRules.ROW_SELECTOR).forEach((message) => {
+				const info = chatRules.readRow(message, compiled);
+				const signature = `${settingsSignature}:${info.type}:${info.roles.join(',')}:`
+					+ `${info.author.length}:${info.text.length}:${info.author}:${info.text}`;
 				if (message.dataset?.ytkitChatFilterSignature === signature) return;
-				const reason = hideBots && /\bbot\b|bot$/.test(author)
+				const verdict = hideBots && info.type === 'text' && chatRules.isLikelyBotName(info.author)
 					? 'bot'
-					: (keywords.some((keyword) => author.includes(keyword) || text.includes(keyword)) ? 'keyword' : '');
+					: chatRules.judgeRow(info, compiled);
+				const reason = verdict === 'highlight' ? '' : verdict;
 				if (reason) {
 					if (message.dataset.ytkitChatFiltered !== '1') {
 						message.dataset.ytkitChatFilterDisplay = message.style.display || '';
@@ -23293,6 +23563,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 					delete message.dataset.ytkitChatFilterDisplay;
 					delete message.dataset.ytkitChatFilterReason;
 				}
+				if (verdict === 'highlight') message.setAttribute?.(HIGHLIGHT_ATTRIBUTE, '');
+				else message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
 				message.dataset.ytkitChatFilterSignature = signature;
 			});
 		}
@@ -23549,6 +23821,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				.filter(Boolean)
 				.join(', ');
 			setStyle('hiddenChatElementsManager', selectors, Boolean(selectors), false);
+			const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
+			setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
 		}
 		async function syncReactionController() {
 			if (destroyed) return;
@@ -23614,7 +23888,13 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			await applySettings(await readSettings());
 			if (destroyed) return false;
 			observer = new win.MutationObserver(queueScan);
-			observer.observe(doc.documentElement, { childList: true, subtree: true });
+			observer.observe(doc.documentElement, {
+				childList: true,
+				subtree: true,
+				characterData: true,
+				attributes: true,
+				attributeFilter: ['author-type', 'type']
+			});
 			storageListener = (changes, areaName) => {
 				if (areaName !== 'local' || !changes?.[SETTINGS_KEY]) return;
 				void applySettings(changes[SETTINGS_KEY].newValue || {});
@@ -23639,7 +23919,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			restoreEngagementNodes();
 			restorePremiumMessages();
 			restoreFilteredMessages();
-			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer']
+			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules']
 				.forEach((id) => setStyle(id, '', false));
 			doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);
 			doc.documentElement?.removeAttribute?.(RUNTIME_ATTRIBUTE);
@@ -30837,6 +31117,12 @@ void 0;
 	var PRESSABLE = 'button, a[href], summary, [role="button"], [role="link"], [role="menuitem"], '
 		+ '[role="menuitemcheckbox"], [role="menuitemradio"], [role="checkbox"], [role="switch"], '
 		+ '[role="tab"], [role="option"], [role="radio"]';
+	var NAVIGABLE = '[role="menu"], [role="menubar"], [role="menuitem"], [role="menuitemcheckbox"], '
+		+ '[role="menuitemradio"], [role="listbox"], [role="option"], [role="tablist"], [role="tab"], '
+		+ '[role="radiogroup"], [role="radio"], [role="tree"], [role="treeitem"], [role="grid"], '
+		+ '[role="gridcell"], [role="slider"], [role="spinbutton"], [role="scrollbar"]';
+	var NAVIGATION_ROWS = { seekArrows: true, volumeArrows: true, homeEnd: true };
+	var PLAYER_SLIDERS = '.ytp-progress-bar, .ytp-volume-panel';
 	var off = {};
 	var anyOff = false;
 	function keyRow(event) {
@@ -30865,7 +31151,9 @@ void 0;
 		var path = typeof event.composedPath === 'function' ? event.composedPath() : null;
 		var target = (path && path[0]) || event.target;
 		if (typedInto(target)) return;
-		if (row === 'space' && target && typeof target.closest === 'function' && target.closest(PRESSABLE)) return;
+		var canClose = target && typeof target.closest === 'function';
+		if (row === 'space' && canClose && target.closest(PRESSABLE)) return;
+		if (NAVIGATION_ROWS[row] && canClose && target.closest(NAVIGABLE) && !target.closest(PLAYER_SLIDERS)) return;
 		event.stopImmediatePropagation();
 	}
 	function sync() {
@@ -31296,6 +31584,7 @@ void 0;
 	var SILENCE_QUIET_LEVEL = 0.008;
 	var SILENCE_LOUD_LEVEL = 0.012;
 	var SILENCE_MAX_RATE = 4;
+	var SILENCE_RATE_ATTR = 'data-ytkit-silence-rate';
 	var _audioSyncAttr = 'data-ytkit-audio-sync-offset';
 	var _audioAutoGainAttr = 'data-ytkit-audio-auto-gain';
 	var _audioHighPassAttr = 'data-ytkit-audio-high-pass';
@@ -31599,6 +31888,13 @@ void 0;
 		syncAutoGainMeter();
 		syncSilenceMeter();
 	}
+	function markSilenceRate(video, rate) {
+		if (!video || typeof video.setAttribute !== 'function') return;
+		try {
+			if (rate) video.setAttribute(SILENCE_RATE_ATTR, String(rate));
+			else video.removeAttribute(SILENCE_RATE_ATTR);
+		} catch (e) {   }
+	}
 	function restoreSilenceRate() {
 		var video = _silenceVideo;
 		var base = _silenceBaseRate;
@@ -31606,6 +31902,7 @@ void 0;
 		_silenceBaseRate = null;
 		_silenceAppliedRate = null;
 		_silenceQuietMs = 0;
+		markSilenceRate(video, null);
 		if (video && base !== null && video.playbackRate === applied) {
 			try { video.playbackRate = base; } catch (e) {   }
 		}
@@ -31613,6 +31910,7 @@ void 0;
 	function onSilenceRateChange() {
 		if (_silenceBaseRate === null || !_silenceVideo) return;
 		if (_silenceVideo.playbackRate !== _silenceAppliedRate) {
+			markSilenceRate(_silenceVideo, null);
 			_silenceBaseRate = null;
 			_silenceAppliedRate = null;
 			_silenceQuietMs = 0;
@@ -31670,9 +31968,11 @@ void 0;
 		if (!(fast > base)) return;
 		_silenceBaseRate = base;
 		_silenceAppliedRate = fast;
+		markSilenceRate(video, fast);
 		try {
 			video.playbackRate = fast;
 		} catch (e) {
+			markSilenceRate(video, null);
 			_silenceBaseRate = null;
 			_silenceAppliedRate = null;
 		}

@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.124.0] (2027-01-01)
+
 ### Added
 
 - Chat Filter Rules take more than words now. `@name` catches messages from someone or mentioning them, `role:member`, `role:moderator`, `role:owner` and `role:verified` pick people by role, `type:superchat`, `type:sticker` and `type:membership` pick kinds of message, and `/pattern/i` on its own line is a regular expression. An old comma list of words works the way it did. The settings panel refuses a rule it can't use and says why. Rules by role and kind of message come from YtcFilter by the LiveTL team.

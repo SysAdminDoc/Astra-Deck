@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.123.0
+// @version      4.124.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -4710,6 +4710,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			_loadController: null,
 			_loadToken: 0,
 			_retryCount: 0,
+			_loadedPrimary: '',
 			_cues: [],
 			_lastCueKey: '',
 			_navRule: null,
@@ -4729,11 +4730,24 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				return publishedCaptionLanguage(doc, getVideoId?.());
 			},
 			_primaryLanguage() {
+				const active = this._activeCaptionLanguage();
+				if (active) return active;
 				const preferred = this._settings().transcriptPreferredLanguage;
-				if (preferred && preferred !== 'auto') return preferred;
-				return this._activeCaptionLanguage()
-					|| win?.navigator?.language
+				if (preferred && preferred !== 'auto') return parsePreferredLanguageList(preferred)[0] || '';
+				return win?.navigator?.language
 					|| (typeof navigator !== 'undefined' ? navigator.language : '');
+			},
+			_checkPrimaryLanguage() {
+				if (this._loadTimer || this._loadController) return;
+				if ((this._settings().dualSubtitleLanguage || 'auto') !== 'auto') return;
+				const active = normaliseLanguageCode(this._activeCaptionLanguage());
+				if (!active || active === this._loadedPrimary) return;
+				this._loadToken += 1;
+				this._retryCount = 0;
+				this._loadedPrimary = active;
+				this._cues = [];
+				this._removeOverlay();
+				this._scheduleLoad(450);
 			},
 			_playerResponse() {
 				if (!String(getVideoId?.() || '')) return null;
@@ -4787,7 +4801,10 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				if (this._video === video) return true;
 				this._detachVideo();
 				this._video = video;
-				this._timeHandler = () => this._renderCue();
+				this._timeHandler = () => {
+					this._checkPrimaryLanguage();
+					if (this._video) this._renderCue();
+				};
 				for (const eventName of ['timeupdate', 'seeking', 'seeked', 'loadedmetadata', 'durationchange']) {
 					video.addEventListener(eventName, this._timeHandler);
 				}
@@ -4894,6 +4911,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 					return;
 				}
 				const settings = this._settings();
+				this._loadedPrimary = normaliseLanguageCode(this._activeCaptionLanguage());
 				const track = pickSecondaryCaptionTrack(
 					tracks,
 					settings.dualSubtitleLanguage || 'auto',
@@ -4942,6 +4960,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._loadController = null;
 				this._loadToken += 1;
 				this._retryCount = 0;
+				this._loadedPrimary = '';
 				this._cues = [];
 				this._removeOverlay();
 				this._detachVideo();
@@ -4976,6 +4995,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._removeOverlay();
 				this._detachVideo();
 				this._cues = [];
+				this._loadedPrimary = '';
 				this._styleEl?.remove?.();
 				this._styleEl = null;
 			}
@@ -5212,6 +5232,8 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			_button: null,
 			_injectTimer: null,
 			_injectTries: 0,
+			_loadTimer: null,
+			_attachTries: 0,
 			_player() { return doc?.querySelector?.('#movie_player') || null; },
 			_suspended() {
 				const player = this._player();
@@ -5265,17 +5287,32 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				const stale = () => !this._started || token !== this._loadToken || controller.signal.aborted
 					|| String(getVideoId() || '') !== videoId;
 				this._controller?.setLines([]);
-				if (!videoId || !this._attach()) return;
+				if (!videoId) {
+					this._removeButton();
+					return;
+				}
+				if (!this._attach()) {
+					if (this._attachTries < 5 && !this._loadTimer) {
+						this._attachTries += 1;
+						this._loadTimer = setTimer(() => {
+							this._loadTimer = null;
+							this._load();
+						}, 1000);
+					}
+					return;
+				}
+				this._attachTries = 0;
 				let lines = [];
 				try {
 					const tracks = await getCaptionTracks(videoId, { signal: controller.signal });
 					if (stale()) return;
 					const { track, language } = this._pickTrack(Array.isArray(tracks) ? tracks : []);
-					if (!track) return;
-					const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
-					if (stale()) return;
-					lines = buildStudyLines(result?.cues);
-					this._language = language;
+					if (track) {
+						const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
+						if (stale()) return;
+						lines = buildStudyLines(result?.cues);
+						this._language = language;
+					}
 				} catch (_) {
 					lines = [];
 				}
@@ -5283,7 +5320,15 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				if (this._loadController === controller) this._loadController = null;
 				this._attach();
 				this._controller?.setLines(lines);
-				this._injectButton();
+				if (lines.length) this._injectButton();
+				else this._removeButton();
+			},
+			_removeButton() {
+				if (this._injectTimer) clearTimer(this._injectTimer);
+				this._injectTimer = null;
+				this._injectTries = 0;
+				this._button?.remove?.();
+				this._button = null;
 			},
 			_injectButton() {
 				if (!this._started || !doc?.createElement) return;
@@ -5334,6 +5379,9 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._loadController?.abort();
 				this._loadController = null;
 				this._loadToken += 1;
+				if (this._loadTimer) clearTimer(this._loadTimer);
+				this._loadTimer = null;
+				this._attachTries = 0;
 				this._language = '';
 				this._controller?.setLines([]);
 				this._detach();
@@ -5368,18 +5416,180 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._loadController?.abort();
 				this._loadController = null;
 				this._loadToken += 1;
-				if (this._injectTimer) clearTimer(this._injectTimer);
-				this._injectTimer = null;
+				if (this._loadTimer) clearTimer(this._loadTimer);
+				this._loadTimer = null;
 				removeNavigateRule(this.id);
 				releaseCaptionTrack(this.id, clearBridgeAttribute);
 				this._controller?.destroy();
 				this._controller = null;
 				this._detach();
-				this._button?.remove?.();
-				this._button = null;
+				this._removeButton();
 			}
 		};
 		return runtime;
+	}
+	const SOUND_CUE_RE = /\[[^[\]\n]{1,60}\]|\([^()\n]{1,60}\)|［[^［］\n]{1,60}］|（[^（）\n]{1,60}）|【[^【】\n]{1,60}】|〔[^〔〕\n]{1,60}〕/g;
+	const MUSIC_NOTE_RE = /[♪♫♬♩]/;
+	const SOUND_CUE_CLASS = 'ytkit-sound-cue';
+	const CUE_BRACKETS_ATTR = 'data-ytkit-cue-brackets';
+	const CUE_MUSIC_ATTR = 'data-ytkit-cue-music';
+	function splitSoundCues(text) {
+		const value = String(text || '');
+		if (!value) return [];
+		if (MUSIC_NOTE_RE.test(value)) return [{ text: value, cue: 'music' }];
+		const parts = [];
+		let last = 0;
+		for (const match of value.matchAll(SOUND_CUE_RE)) {
+			if (match.index > last) parts.push({ text: value.slice(last, match.index), cue: '' });
+			parts.push({ text: match[0], cue: 'bracket' });
+			last = match.index + match[0].length;
+		}
+		if (last < value.length) parts.push({ text: value.slice(last), cue: '' });
+		return parts;
+	}
+	function createSoundCueRuntime(options = {}) {
+		const doc = options.document || (typeof document !== 'undefined' ? document : null);
+		const Observer = options.MutationObserver
+			|| (typeof MutationObserver !== 'undefined' ? MutationObserver : null);
+		const every = options.setInterval || ((fn, ms) => setInterval(fn, ms));
+		const stopEvery = options.clearInterval || ((id) => clearInterval(id));
+		const plain = new WeakMap();
+		const watched = new Map();
+		let poll = null;
+		function shape(segment) {
+			const text = segment.textContent || '';
+			if (plain.get(segment) === text) return;
+			if (segment.querySelector?.(`.${SOUND_CUE_CLASS}`)) return;
+			const parts = splitSoundCues(text);
+			if (!parts.some(part => part.cue)) {
+				plain.set(segment, text);
+				return;
+			}
+			const foreign = Array.from(segment.childNodes || [])
+				.some(node => node.nodeType !== 3 && !node.classList?.contains?.(SOUND_CUE_CLASS));
+			if (foreign) {
+				plain.set(segment, text);
+				return;
+			}
+			const nodes = parts.map((part) => {
+				if (!part.cue) return doc.createTextNode(part.text);
+				const span = doc.createElement('span');
+				span.className = SOUND_CUE_CLASS;
+				span.dataset.cue = part.cue;
+				span.textContent = part.text;
+				return span;
+			});
+			segment.replaceChildren(...nodes);
+		}
+		function scan(container) {
+			container.querySelectorAll('.ytp-caption-segment').forEach(shape);
+		}
+		function attach() {
+			if (!doc || !Observer) return;
+			for (const [container, observer] of watched) {
+				if (container.isConnected) continue;
+				observer.disconnect();
+				watched.delete(container);
+			}
+			for (const container of doc.querySelectorAll('.ytp-caption-window-container')) {
+				if (watched.has(container)) continue;
+				const observer = new Observer(() => scan(container));
+				observer.observe(container, { childList: true, subtree: true, characterData: true });
+				watched.set(container, observer);
+				scan(container);
+			}
+		}
+		return {
+			start() {
+				if (poll !== null) return;
+				attach();
+				poll = every(() => {
+					if (!watched.size || Array.from(watched.keys()).some(container => !container.isConnected)) attach();
+				}, 2000);
+			},
+			stop() {
+				if (poll !== null) stopEvery(poll);
+				poll = null;
+				for (const observer of watched.values()) observer.disconnect();
+				watched.clear();
+				const parents = new Set();
+				doc?.querySelectorAll(`.${SOUND_CUE_CLASS}`).forEach((span) => {
+					if (span.parentNode) parents.add(span.parentNode);
+					span.replaceWith(doc.createTextNode(span.textContent));
+				});
+				parents.forEach(parent => parent.normalize?.());
+			},
+			attach,
+			shape
+		};
+	}
+	function createSoundCueFeatures(deps = {}) {
+		const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+		const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+		const settings = () => deps.appState?.settings || {};
+		const injectStyle = typeof deps.injectStyle === 'function' ? deps.injectStyle : () => ({ remove() {} });
+		const getFeatureById = typeof deps.getFeatureById === 'function' ? deps.getFeatureById : () => null;
+		const reapply = () => {
+			const parent = getFeatureById('captionSoundCues');
+			if (parent?._runtime) parent._apply();
+		};
+		return [
+			{
+				id: 'captionSoundCues',
+				name: t('feature_captionSoundCues_name', 'Highlight Sound Cues in Captions'),
+				description: t('feature_captionSoundCues_desc', 'Shows sound cues in brackets, like [Music] or (laughing), and lines with a music note in their own color and a smaller size, so they stand apart from speech. It goes by the brackets and notes, so it works in any caption language.'),
+				group: 'Video Player',
+				icon: 'subtitles',
+				_runtime: null,
+				_styleEl: null,
+				_apply() {
+					const html = doc?.documentElement;
+					if (!html) return;
+					const on = (key, attr) => {
+						if (settings()[key] !== false) html.setAttribute(attr, '');
+						else html.removeAttribute(attr);
+					};
+					on('captionSoundCueBrackets', CUE_BRACKETS_ATTR);
+					on('captionSoundCueMusic', CUE_MUSIC_ATTR);
+				},
+				init() {
+					this._styleEl = injectStyle(`html[${CUE_BRACKETS_ATTR}]:not([data-ytkit-creator-captions]) .${SOUND_CUE_CLASS}[data-cue="bracket"]{color:#fcd34d!important;font-size:0.85em;font-style:italic}html[${CUE_MUSIC_ATTR}]:not([data-ytkit-creator-captions]) .${SOUND_CUE_CLASS}[data-cue="music"]{color:#c4b5fd!important;font-size:0.9em;font-style:italic}`, this.id, true);
+					this._apply();
+					this._runtime = createSoundCueRuntime({ document: doc });
+					this._runtime.start();
+				},
+				destroy() {
+					this._runtime?.stop();
+					this._runtime = null;
+					this._styleEl?.remove?.();
+					this._styleEl = null;
+					doc?.documentElement?.removeAttribute?.(CUE_BRACKETS_ATTR);
+					doc?.documentElement?.removeAttribute?.(CUE_MUSIC_ATTR);
+				}
+			},
+			{
+				id: 'captionSoundCueBrackets',
+				name: t('feature_captionSoundCueBrackets_name', 'Bracketed Cues'),
+				description: t('feature_captionSoundCueBrackets_desc', 'Highlight cues in brackets, like [Applause] or (door slams).'),
+				group: 'Video Player',
+				icon: 'subtitles',
+				isSubFeature: true,
+				parentId: 'captionSoundCues',
+				init: reapply,
+				destroy: reapply
+			},
+			{
+				id: 'captionSoundCueMusic',
+				name: t('feature_captionSoundCueMusic_name', 'Music Lines'),
+				description: t('feature_captionSoundCueMusic_desc', 'Highlight lines marked with a music note, like sung lyrics.'),
+				group: 'Video Player',
+				icon: 'music',
+				isSubFeature: true,
+				parentId: 'captionSoundCues',
+				init: reapply,
+				destroy: reapply
+			}
+		];
 	}
 	function createCaptionStudyFeatures(deps = {}) {
 		const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
@@ -5444,7 +5654,10 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 		createCaptionStudyController,
 		createCaptionStudyRuntime,
 		createCaptionStudyFeatures,
-		isNonSpeechCue
+		isNonSpeechCue,
+		splitSoundCues,
+		createSoundCueRuntime,
+		createSoundCueFeatures
 	});
 	try {
 		if (globalThis.YTKitCore && typeof globalThis.YTKitCore.getLifecycle === 'function') {
@@ -5473,7 +5686,10 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			createCaptionStudyController,
 			createCaptionStudyRuntime,
 			createCaptionStudyFeatures,
-			isNonSpeechCue
+			isNonSpeechCue,
+			splitSoundCues,
+			createSoundCueRuntime,
+			createSoundCueFeatures
 		};
 	}
 })();
@@ -10344,7 +10560,8 @@ __astraDeckRegistry["features/youtube-keys/index.js"] = function (globalThis, se
 		}));
 		return [parent, ...rows];
 	}
-	const surface = Object.freeze({ BRIDGE_ATTR, KEY_ROWS, LIST_KEY, createYouTubeKeysFeatures, offRows });
+	const ARRAY_MODELS = Object.freeze([Object.freeze({ key: LIST_KEY, values: KEY_ROWS })]);
+	const surface = Object.freeze({ ARRAY_MODELS, BRIDGE_ATTR, KEY_ROWS, LIST_KEY, createYouTubeKeysFeatures, offRows });
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.youtubeKeys = surface;
 	if (typeof module !== 'undefined' && module.exports) module.exports = surface;
@@ -10552,6 +10769,8 @@ __astraDeckRegistry["features/study-cards/index.js"] = function (globalThis, sel
 				if (!text) return;
 				if (!this._last || this._last.text !== text || this._last.videoId !== getVideoId()) {
 					this._last = { text, since: time, seen: time, second: readSecondLine(player), videoId: getVideoId() };
+				} else if (time < this._last.since || time - this._last.seen > RECENT_LINE_SECONDS) {
+					this._last = { ...this._last, since: time, seen: time, second: readSecondLine(player) };
 				} else {
 					this._last.seen = time;
 					this._last.second = readSecondLine(player) || this._last.second;
@@ -10648,14 +10867,31 @@ __astraDeckRegistry["features/study-cards/index.js"] = function (globalThis, sel
 					action: {
 						text: t('studyCardDeleteSaved', 'Delete saved cards'),
 						onClick: () => {
-							setCards([]);
-							this._updateExportButton(0);
+							const exported = new Set(cards.map((card) => card.id));
+							const current = readCards();
+							const removed = current.filter((card) => exported.has(card.id));
+							const kept = current.filter((card) => !exported.has(card.id));
+							if (setCards(kept) === false) {
+								toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
+								return;
+							}
+							this._updateExportButton(kept.length);
 							toast(t('studyCardDeleted', 'Saved study cards deleted.'), '#22c55e', {
 								action: {
 									text: t('undo', 'Undo'),
 									onClick: () => {
-										setCards(cards);
-										this._updateExportButton(cards.length);
+										const latest = readCards();
+										const present = new Set(latest.map((card) => card.id));
+										const merged = [...removed.filter((card) => !present.has(card.id)), ...latest];
+										if (merged.length > LIMITS().maxCards || cardsSize(merged) > LIMITS().maxTotalChars) {
+											toast(t('studyCardFull', 'Study cards are full. Export them and delete the saved ones to save more.'), '#ef4444');
+											return;
+										}
+										if (setCards(merged) === false) {
+											toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
+											return;
+										}
+										this._updateExportButton(merged.length);
 									}
 								}
 							});
@@ -10773,6 +11009,116 @@ __astraDeckRegistry["features/study-cards/index.js"] = function (globalThis, sel
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.studyCards = surface;
 	if (typeof module !== 'undefined' && module.exports) module.exports = surface;
+})();
+};
+__astraDeckRegistry["features/chat-filter/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(function () {
+	'use strict';
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	if (features.chatFilter) return;
+	const HIDDEN_CLASS = 'yt-suite-hidden-keyword';
+	const STYLE_ID = 'chatHighlightRules';
+	const RULE_ID = 'chatRules';
+	function createChatRulesPass(deps = {}) {
+		const doc = deps.document || globalThis.document;
+		const win = deps.window || globalThis.window;
+		const rulesApi = () => deps.chatRules || globalThis.YTKitCore?.chatRules || null;
+		const settings = () => deps.getSettings?.() || {};
+		let highlightStyle = null;
+		function onChatPage() {
+			return Boolean(deps.isLiveChatPath?.(win?.location?.pathname || ''));
+		}
+		function apply() {
+			const rules = rulesApi();
+			if (!rules || !onChatPage()) return;
+			const compiled = rules.compileSettings(settings());
+			doc.querySelectorAll(rules.ROW_SELECTOR).forEach((row) => {
+				const info = rules.readRow(row, compiled);
+				const fingerprint = rules.rowFingerprint(info, compiled);
+				if (row.dataset.ytkitKwChecked === fingerprint) return;
+				row.dataset.ytkitKwChecked = fingerprint;
+				const verdict = rules.judgeRow(info, compiled);
+				if (verdict === 'hide' || verdict === 'members') {
+					row.style.display = 'none';
+					row.classList.add(HIDDEN_CLASS);
+				} else if (row.classList.contains(HIDDEN_CLASS)) {
+					row.style.display = '';
+					row.classList.remove(HIDDEN_CLASS);
+				}
+				if (verdict === 'highlight') row.setAttribute(rules.HIGHLIGHT_ATTRIBUTE, '');
+				else row.removeAttribute?.(rules.HIGHLIGHT_ATTRIBUTE);
+			});
+		}
+		function sync() {
+			const rules = rulesApi();
+			if (!rules || !onChatPage()) return;
+			const compiled = rules.compileSettings(settings());
+			if (compiled.highlight.length > 0) {
+				if (!highlightStyle?.isConnected) highlightStyle = deps.injectStyle?.(rules.HIGHLIGHT_CSS, STYLE_ID, true) || null;
+			} else if (highlightStyle) {
+				highlightStyle.remove?.();
+				highlightStyle = null;
+			}
+			if (compiled.active) {
+				deps.addMutationRule?.(RULE_ID, apply);
+			} else {
+				deps.removeMutationRule?.(RULE_ID);
+				apply();
+			}
+		}
+		return Object.freeze({ apply, sync });
+	}
+	function createChatFilterFeatures(deps = {}) {
+		const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+		const pass = deps.pass || createChatRulesPass(deps);
+		const rulesApi = () => deps.chatRules || globalThis.YTKitCore?.chatRules || null;
+		const unusableEntries = (text) => rulesApi()?.unusableEntries?.(text) || [];
+		const textFormat = t('chatRulesTextFormat', 'Roles are member, moderator, owner and verified. Types are superchat, sticker and membership. A pattern needs a closing /, like /free gift/i.');
+		return [
+			{
+				id: 'chatKeywordFilter',
+				name: t('feature_chatKeywordFilter_name', 'Chat Filter Rules'),
+				description: t('feature_chatKeywordFilter_desc', 'Hides chat messages that match a rule. Separate rules with commas or new lines. A word matches the message or the name, @name catches messages from someone or mentioning them, role: and type: pick people and kinds of message, and /pattern/i goes on its own line.'),
+				group: 'Live Chat',
+				icon: 'filter',
+				type: 'textarea',
+				settingKey: 'chatKeywordFilter',
+				placeholder: t('chatKeywordFilterPlaceholder', 'spoiler\n@someone\ntype:sticker'),
+				textFormat,
+				unusableEntries,
+				init() { pass.sync(); },
+				destroy() { pass.sync(); }
+			},
+			{
+				id: 'chatHighlightRules',
+				name: t('feature_chatHighlightRules_name', 'Chat Highlight Rules'),
+				description: t('feature_chatHighlightRules_desc', 'Marks chat messages that match a rule instead of hiding them. Put your own @handle here to spot replies to you. The rules are written the same way as Chat Filter Rules.'),
+				group: 'Live Chat',
+				icon: 'at-sign',
+				type: 'textarea',
+				settingKey: 'chatHighlightRules',
+				placeholder: t('chatHighlightRulesPlaceholder', '@yourhandle\nrole:moderator'),
+				textFormat,
+				unusableEntries,
+				init() { pass.sync(); },
+				destroy() { pass.sync(); }
+			},
+			{
+				id: 'chatMembersOnly',
+				name: t('feature_chatMembersOnly_name', 'Members Only Chat'),
+				description: t('feature_chatMembersOnly_desc', 'Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows.'),
+				group: 'Live Chat',
+				icon: 'user-check',
+				init() { pass.sync(); },
+				destroy() { pass.sync(); }
+			}
+		];
+	}
+	features.chatFilter = Object.freeze({ createChatFilterFeatures, createChatRulesPass });
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = features.chatFilter;
+	}
 })();
 };
 __astraDeckRegistry["features/shorts-controls/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
@@ -16810,7 +17156,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible,.ytkit-sub-health-row button:focus-visible,.ytkit-sub-health-actions button:focus-visible,.ytkit-sub-members-close:focus-visible,.ytkit-sub-members-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(1.25)}.ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-actions{display:flex;gap:6px}.ytkit-sub-digest-row button[disabled],.ytkit-sub-health-actions button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(0.94)}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}`, 'subscription-groups', true);
+				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible,.ytkit-sub-health-row button:focus-visible,.ytkit-sub-health-actions button:focus-visible,.ytkit-sub-members-close:focus-visible,.ytkit-sub-members-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(1.25)}.ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-actions{display:flex;gap:6px}.ytkit-sub-digest-row button[disabled],.ytkit-sub-health-actions button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}[data-ytkit-creator-name],[data-ytkit-creator-name] *{font-size:0!important}[data-ytkit-creator-name]::before{content:attr(data-ytkit-creator-name);font-size:var(--ytkit-creator-size,1.2rem)}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-creator{display:flex;align-items:center;gap:8px;margin-top:8px;color:#e5e7eb;font:12px/1.3 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-creator input{accent-color:#7c3aed;cursor:pointer;margin:0}.ytkit-sub-members-creator input:focus-visible{outline:2px solid currentColor;outline-offset:2px}html:not([dark]) .ytkit-sub-members-creator{color:var(--yt-spec-text-primary,#0f0f0f)}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(0.94)}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}`, 'subscription-groups', true);
 			},
 			_readGroups() {
 				const data = appState?.settings?.[this._GROUPS_KEY];
@@ -17105,6 +17451,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						if ((savedFormat1 || raw.handlePrefixes === true) && channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) {
 							sanitized[id].handlePrefixes = true;
 						}
+						if (raw.oneCreator === true) sanitized[id].oneCreator = true;
 						const parentId = String(raw.parentId || '');
 						if (parentId && parentId !== id && parentId.length <= 64 && isSafeObjectKey(parentId)) rawParentById[id] = parentId;
 					}
@@ -17291,6 +17638,10 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const groups = this._readGroups();
 				const active = this._activeGroupId;
 				const allowed = active && groups[active] ? this._getGroupChannelIdSet(active, groups) : null;
+				const creatorName = allowed && groups[active].oneCreator === true
+					? String(groups[active].name || active)
+					: '';
+				if (!creatorName) this._clearCreatorLabels();
 				const cards = this._feedCards();
 				return this._runCardBatch('group-filter', cards, card => {
 					if (!allowed) {
@@ -17299,8 +17650,42 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					}
 					const channelId = this._extractChannelIdFromCard(card);
 					if (!channelId || !this._groupSetHas(allowed, channelId)) card.classList.add('ytkit-sub-hidden-by-group');
-					else card.classList.remove('ytkit-sub-hidden-by-group');
+					else {
+						card.classList.remove('ytkit-sub-hidden-by-group');
+						if (creatorName) this._labelCreatorCard(card, creatorName);
+					}
 				}, () => this._renderGroupEmptyState(allowed));
+			},
+			_labelCreatorCard(card, name) {
+				const target = this._channelNameElement(card);
+				if (!target) return;
+				if (!target.hasAttribute('data-ytkit-creator-name')) {
+					const size = typeof getComputedStyle === 'function' ? getComputedStyle(target).fontSize : '';
+					if (size) target.style.setProperty('--ytkit-creator-size', size);
+				}
+				if (target.getAttribute('data-ytkit-creator-name') !== name) target.setAttribute('data-ytkit-creator-name', name);
+			},
+			_clearCreatorLabels() {
+				document.querySelectorAll('[data-ytkit-creator-name]').forEach(el => {
+					el.removeAttribute('data-ytkit-creator-name');
+					el.style?.removeProperty?.('--ytkit-creator-size');
+				});
+			},
+			_setGroupOneCreator(groupId, oneCreator) {
+				const groups = this._readGroups();
+				const group = groups[groupId];
+				if (!group) return;
+				const next = { ...group, updatedAt: Date.now() };
+				if (oneCreator) next.oneCreator = true;
+				else delete next.oneCreator;
+				this._writeGroups({ ...groups, [groupId]: next });
+				if (this._activeGroupId === groupId) this._applyGroupFilter();
+				if (this._digestPanel) this._renderDigestPanel();
+				const label = group.name || groupId;
+				showToast(oneCreator
+					? t('subscriptionGroupOneCreatorOnTpl', '{group} now shows as one creator').replace('{group}', () => label)
+					: t('subscriptionGroupOneCreatorOffTpl', '{group} shows each channel\'s own name again').replace('{group}', () => label),
+				'#22c55e');
 			},
 			_applyContentTypeFilter() {
 				const filterLive = !!appState?.settings?.subscriptionFilterLive;
@@ -17409,7 +17794,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				if (ageMs === null) return null;
 				return Math.round(ageMs / (24 * 60 * 60 * 1000));
 			},
-			_extractChannelNameFromCard(card, channelId = '') {
+			_channelNameElement(card) {
 				const selectors = [
 					'ytd-channel-name #text a',
 					'ytd-channel-name a',
@@ -17418,9 +17803,14 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					'a[href*="/@"]'
 				];
 				for (const selector of selectors) {
-					const text = (card.querySelector(selector)?.textContent || '').trim();
-					if (text) return text.slice(0, 120);
+					const el = card.querySelector(selector);
+					if ((el?.textContent || '').trim()) return el;
 				}
+				return null;
+			},
+			_extractChannelNameFromCard(card, channelId = '') {
+				const text = (this._channelNameElement(card)?.textContent || '').trim();
+				if (text) return text.slice(0, 120);
 				return String(channelId || '').slice(0, 120);
 			},
 			_extractVideoTitleFromCard(card) {
@@ -17464,6 +17854,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					return {
 						groupId,
 						name: groups[groupId]?.name || groupId,
+						oneCreator: groups[groupId]?.oneCreator === true,
 						depth,
 						renderedVideos: matches.length,
 						newVideos: newMatches.length,
@@ -17912,10 +18303,13 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					count.textContent = t('subscriptionDigestNewTpl', '{count} new').replace('{count}', String(entry.newVideos));
 					const rendered = document.createElement('div');
 					rendered.className = 'ytkit-sub-digest-muted';
-					rendered.textContent = tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
-						'{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
-						.replace('{shown}', String(entry.renderedVideos))
-						.replace('{channels}', () => String(entry.renderedChannels));
+					rendered.textContent = entry.oneCreator
+						? t('subscriptionDigestCreatorTpl', '{shown} shown / one creator')
+							.replace('{shown}', String(entry.renderedVideos))
+						: tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
+							'{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
+							.replace('{shown}', String(entry.renderedVideos))
+							.replace('{channels}', () => String(entry.renderedChannels));
 					const actions = document.createElement('div');
 					actions.className = 'ytkit-sub-digest-actions';
 					const mark = document.createElement('button');
@@ -19080,6 +19474,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				this._toolbar = null;
 				document.querySelectorAll('.ytkit-sub-hidden-by-group').forEach(el => el.classList.remove('ytkit-sub-hidden-by-group'));
 				document.querySelectorAll('.ytkit-sub-hidden-by-type').forEach(el => el.classList.remove('ytkit-sub-hidden-by-type'));
+				this._clearCreatorLabels();
 				document.querySelectorAll('.ytkit-sub-new-badge').forEach(el => el.remove());
 				document.querySelectorAll('.ytkit-sub-dead-badge, .ytkit-sub-staged-badge').forEach(el => el.remove());
 				document.querySelectorAll('[data-ytkit-dead-channel], [data-ytkit-staged-unsubscribe]').forEach(el => {
@@ -19169,7 +19564,16 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const meta = document.createElement('div');
 				meta.className = 'ytkit-sub-members-meta';
 				meta.textContent = t('subscriptionMembersMeta', 'Check a channel to add it to this group. Changes save immediately. Scroll the feed to surface more channels.');
-				titleWrap.append(title, meta);
+				const creator = document.createElement('label');
+				creator.className = 'ytkit-sub-members-creator';
+				const creatorBox = document.createElement('input');
+				creatorBox.type = 'checkbox';
+				creatorBox.checked = group.oneCreator === true;
+				creatorBox.addEventListener('change', () => this._setGroupOneCreator(groupId, creatorBox.checked));
+				const creatorText = document.createElement('span');
+				creatorText.textContent = t('subscriptionGroupOneCreator', 'One creator: show these channels under the group\'s name');
+				creator.append(creatorBox, creatorText);
+				titleWrap.append(title, meta, creator);
 				const close = document.createElement('button');
 				close.type = 'button';
 				close.className = 'ytkit-sub-members-close';
@@ -19317,6 +19721,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					dismiss(false);
 					this._renderToolbar();
 					this._renderMembersPanel(groupId);
+					if (latestGroup.oneCreator === true && this._activeGroupId === groupId) this._applyGroupFilter();
 					if (typeof showToast === 'function') {
 						showToast(t('subscriptionGroupRenamed', 'Group renamed'), '#7c3aed', { duration: 2 });
 					}
@@ -19562,7 +19967,8 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					const color = this._xmlEscape(group.color || '#7c3aed');
 					const sortMode = this._xmlEscape(this._normalizeSubscriptionSortMode(group.sortMode));
 					const prefixes = group.handlePrefixes === true ? ' astra:handlePrefixes="1"' : '';
-					lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}>`);
+					const creator = group.oneCreator === true ? ' astra:oneCreator="1"' : '';
+					lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}${creator}>`);
 					const seen = new Set();
 					for (const channelId of Array.isArray(group.channelIds) ? group.channelIds : []) {
 						const safeChannelId = this._sanitizeOpmlChannelId(channelId);
@@ -19647,6 +20053,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						idFormat: CHANNEL_ID_FORMAT,
 						updatedAt: now
 					};
+					if (attrs['astra:oneCreator'] === '1') groups[groupId].oneCreator = true;
 					if (attrs['astra:type'] === 'group' && (!(Number(attrs['astra:idFormat']) >= CHANNEL_ID_FORMAT) || attrs['astra:handlePrefixes'] === '1')) savedFormat1.add(groupId);
 					if (channelId) addChannel(groupId, channelId);
 					const children = node.children || [];
@@ -19813,6 +20220,77 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 	const SNOOZE_MS = 5 * 60 * 1000;
 	const DIM_LEAD = 5 * 60;
 	const DIM_STEPS = 5;
+	const BLACK_HOLD_MS = 2000;
+	const HOUR_MS = 60 * 60 * 1000;
+	const dateKey = (date) => [
+		date.getFullYear(),
+		String(date.getMonth() + 1).padStart(2, '0'),
+		String(date.getDate()).padStart(2, '0')
+	].join('-');
+	function weekKey(now = new Date(), locale = globalThis.YTKitCore?.formatLocale?.() || globalThis.navigator?.language) {
+		let firstDay = 1;
+		try {
+			const info = new Intl.Locale(locale || 'en-US');
+			const week = typeof info.getWeekInfo === 'function' ? info.getWeekInfo() : info.weekInfo;
+			if (Number.isInteger(week?.firstDay)) firstDay = week.firstDay % 7;
+		} catch (_) {   }
+		const back = (now.getDay() - firstDay + 7) % 7;
+		return dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - back));
+	}
+	const whole = (value, max) => {
+		const number = Math.floor(Number(value));
+		return Number.isFinite(number) ? Math.min(max, Math.max(0, number)) : 0;
+	};
+	function capRules(settings = {}) {
+		return {
+			on: settings.digitalWellbeing === true,
+			daily: whole(settings.dwDailyCapMin, 1440),
+			weekly: whole(settings.dwWeeklyCapMin, 10080),
+			hard: settings.dwDailyCapMode === 'hard',
+			lockHours: whole(settings.dwCapLockHours, 168)
+		};
+	}
+	const RULE_KEYS = ['on', 'daily', 'weekly', 'hard', 'lockHours'];
+	const sameRules = (a, b) => !!a && !!b && RULE_KEYS.every((key) => a[key] === b[key]);
+	const tighterLimit = (a, b) => (a === 0 ? b : b === 0 ? a : Math.min(a, b));
+	const strictest = (a, b) => ({
+		on: a.on || b.on,
+		daily: tighterLimit(a.daily, b.daily),
+		weekly: tighterLimit(a.weekly, b.weekly),
+		hard: a.hard || b.hard,
+		lockHours: Math.max(a.lockHours, b.lockHours)
+	});
+	const readRules = (value) => (value && typeof value === 'object' ? capRules({
+		digitalWellbeing: value.on === true,
+		dwDailyCapMin: value.daily,
+		dwWeeklyCapMin: value.weekly,
+		dwDailyCapMode: value.hard === true ? 'hard' : 'snooze',
+		dwCapLockHours: value.lockHours
+	}) : null);
+	function resolveCapLock(record, requested, now = Date.now()) {
+		const committed = readRules(record?.rules);
+		const settle = (rules) => ({
+			record: rules.on && rules.lockHours > 0 ? { rules } : {},
+			effective: rules,
+			pendingUntil: 0,
+			started: false
+		});
+		if (!committed || !committed.on || committed.lockHours === 0) return settle(requested);
+		const effective = strictest(committed, requested);
+		if (sameRules(effective, requested)) return settle(requested);
+		const waiting = readRules(record.requested);
+		const since = Number(record.since);
+		const same = sameRules(waiting, requested) && Number.isFinite(since) && since <= now;
+		const start = same ? since : now;
+		const pendingUntil = start + effective.lockHours * HOUR_MS;
+		if (now >= pendingUntil) return settle(requested);
+		return {
+			record: { rules: effective, requested, since: start },
+			effective,
+			pendingUntil,
+			started: !same
+		};
+	}
 	function createDigitalWellbeingFeature(deps = {}) {
 		const {
 			appState = { settings: {} },
@@ -19820,6 +20298,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			settingsManager = { save() {} },
 			DebugManager = { log() {} },
 			injectStyle = () => ({ remove() {} }),
+			keepLedgersInMemory = () => (globalThis.YTKitCore?.privateContextState?.() ?? 'unknown') !== 'regular',
+			showToast = () => {},
 			t = (_key, fallback) => fallback
 		} = deps;
 		const tCount = (count, key, one, other) => (
@@ -19840,11 +20320,47 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			_capDismissKey: 'ytkit_dw_cap_dismissed_date',
 			_dim: null,
 			_todayKey() {
-				const now = new Date();
-				const year = now.getFullYear();
-				const month = String(now.getMonth() + 1).padStart(2, '0');
-				const day = String(now.getDate()).padStart(2, '0');
-				return `${year}-${month}-${day}`;
+				return dateKey(new Date());
+			},
+			_weekKey() {
+				return weekKey(new Date());
+			},
+			_capRules: null,
+			_capPendingUntil: 0,
+			_rules() {
+				return this._capRules || capRules(appState.settings);
+			},
+			holdsOn(settings = appState.settings) {
+				return resolveCapLock(settings?._dwCapLock, capRules(settings || {})).effective.on === true;
+			},
+			_formatWhen(time) {
+				const options = { weekday: 'short', hour: 'numeric', minute: '2-digit' };
+				try {
+					return new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), options).format(new Date(time));
+				} catch (_) {
+					return new Intl.DateTimeFormat('en-US', options).format(new Date(time));
+				}
+			},
+			_syncCapLock() {
+				const stored = appState.settings._dwCapLock;
+				const result = resolveCapLock(stored, capRules(appState.settings));
+				if (this._capRules?.on === true && !result.effective.on && appState.settings.digitalWellbeing !== true) {
+					this._holdEnded = true;
+					this._clearOverlay();
+					this._setDim(0);
+				}
+				this._capRules = result.effective;
+				this._capPendingUntil = result.pendingUntil;
+				if (JSON.stringify(result.record) !== JSON.stringify(stored || {})) {
+					appState.settings._dwCapLock = result.record;
+					try { settingsManager.save(appState.settings); } catch (e) {
+						DebugManager.log('DigitalWellbeing', `lock save failed: ${e.message}`);
+					}
+				}
+				if (result.started) {
+					showToast(t('dwCapLockPendingTpl', 'Your limits are locked. This change takes effect {time}.')
+						.replace('{time}', () => this._formatWhen(result.pendingUntil)), '#f59e0b', { duration: 6 });
+				}
 			},
 			_formatMinutes(value) {
 				return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(value)));
@@ -19859,8 +20375,18 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				StorageManager.set(this._capDismissKey, value);
 			},
 			_pendingSeconds: 0,
+			_memoryLedgers: {},
+			_ledger(key) {
+				if (!keepLedgersInMemory()) return appState.settings[key];
+				if (!(key in this._memoryLedgers)) this._memoryLedgers[key] = appState.settings[key];
+				return this._memoryLedgers[key];
+			},
+			ledgerSettings() {
+				if (!keepLedgersInMemory()) return appState.settings;
+				return { ...appState.settings, shortsWatchTimeToday: this._ledger('shortsWatchTimeToday') };
+			},
 			_persistedToday() {
-				const raw = appState.settings.dwWatchTimeToday || { date: '', seconds: 0 };
+				const raw = this._ledger('dwWatchTimeToday') || { date: '', seconds: 0 };
 				const today = this._todayKey();
 				if (raw.date !== today) return { date: today, seconds: 0 };
 				const persisted = { date: today, seconds: raw.seconds || 0 };
@@ -19870,6 +20396,16 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			_loadToday() {
 				const persisted = this._persistedToday();
 				return { date: persisted.date, seconds: persisted.seconds + this._pendingSeconds };
+			},
+			_persistedWeek() {
+				const raw = this._ledger('dwWatchTimeWeek') || {};
+				const week = this._weekKey();
+				if (raw.week !== week) return { week, seconds: this._persistedToday().seconds };
+				return { week, seconds: whole(raw.seconds, Number.MAX_SAFE_INTEGER) };
+			},
+			_loadWeek() {
+				const persisted = this._persistedWeek();
+				return { week: persisted.week, seconds: persisted.seconds + this._pendingSeconds };
 			},
 			_capSnoozeLeft() {
 				const left = (this._persistedToday().snoozeUntil || 0) - Date.now();
@@ -19882,14 +20418,17 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				if (this._pendingSeconds) this._mergeToday();
 			},
 			_mergeToday(snoozeUntil = this._persistedToday().snoozeUntil) {
+				const week = this._loadWeek();
 				const merged = this._loadToday();
 				if (snoozeUntil) merged.snoozeUntil = snoozeUntil;
 				this._pendingSeconds = 0;
+				if (keepLedgersInMemory()) this._memoryLedgers.dwWatchTimeWeek = week;
+				else appState.settings.dwWatchTimeWeek = week;
 				this._saveToday(merged);
 			},
 			_pendingShortsSeconds: 0,
 			_persistedShortsToday() {
-				const raw = appState.settings.shortsWatchTimeToday || {};
+				const raw = this._ledger('shortsWatchTimeToday') || {};
 				const today = this._todayKey();
 				if (raw.date !== today) return { date: today, seconds: 0, snoozeUntil: 0 };
 				const normalize = (value) => Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -19921,7 +20460,10 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					snoozeUntil: Number.isFinite(snoozeValue) ? Math.max(0, snoozeValue) : 0
 				});
 			},
+			_blackTimer: null,
 			_clearOverlay() {
+				clearTimeout(this._blackTimer);
+				this._blackTimer = null;
 				if (this._overlayKeyHandler) {
 					document.removeEventListener('keydown', this._overlayKeyHandler, true);
 					this._overlayKeyHandler = null;
@@ -19944,25 +20486,36 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				} catch (_) { return false; }
 			},
 			_capBlocks() {
-				return appState.settings.dwDailyCapMode === 'hard';
+				return this._rules().hard;
 			},
 			_isLockedCap() {
 				return this._overlay?.dataset?.kind === 'cap' && this._overlay.dataset.locked === 'true';
 			},
-			_showDailyCapOverlay(today, dailyCap, todayKey) {
-				const minutes = this._formatMinutes(today.seconds / 60);
-				const shared = {
+			_showDailyCapOverlay(total, cap, todayKey, weekly = false) {
+				const minutes = this._formatMinutes(total.seconds / 60);
+				const shared = weekly ? {
+					title: t('dwWeeklyLimitTitle', 'Weekly Limit Reached'),
+					badge: t('dwWeeklyLimitBadgeTpl', '{minutes} Min This Week').replace('{minutes}', () => minutes)
+				} : {
 					title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
 					badge: t('dwDailyLimitBadgeTpl', '{minutes} Min Today').replace('{minutes}', () => minutes)
 				};
+				const pendingHint = this._capPendingUntil > Date.now()
+					? t('dwCapLockPendingHintTpl', 'Your change to these limits takes effect {time}.')
+						.replace('{time}', () => this._formatWhen(this._capPendingUntil))
+					: '';
 				if (this._capBlocks()) {
-					const limitMinutes = this._formatMinutes(dailyCap / 60);
+					const limitMinutes = this._formatMinutes(cap / 60);
 					this._showOverlay('cap', {
 						...shared,
 						locked: true,
-						message: t('dwDailyLimitBlockMessage', 'You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.')
+						message: (weekly
+							? t('dwWeeklyLimitBlockMessage', 'You have reached your {limit}-minute limit for this week. Videos stay paused until your next week starts.')
+							: t('dwDailyLimitBlockMessage', 'You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.'))
 							.replace('{limit}', () => limitMinutes),
-						hint: t('dwShortsHardBlockHint', 'This hard block resets at your next local midnight.'),
+						hint: pendingHint || (weekly
+							? t('dwWeeklyLimitHardHint', 'This hard block resets when your next week starts.')
+							: t('dwShortsHardBlockHint', 'This hard block resets at your next local midnight.')),
 						buttonText: t('dwDailyLimitLeaveButton', 'Leave This Video'),
 						onAction: () => this._goHome()
 					});
@@ -19970,11 +20523,15 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				}
 				this._showOverlay('cap', {
 					...shared,
-					message: tCount(Math.floor(today.seconds / 60), 'dwDailyLimitMessageTpl',
-						'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
-						'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.')
+					message: (weekly
+						? tCount(Math.floor(total.seconds / 60), 'dwWeeklyLimitMessageTpl',
+							'You have watched {minutes} minute this week. Take the rest of the day off, or come back tomorrow.',
+							'You have watched {minutes} minutes this week. Take the rest of the day off, or come back tomorrow.')
+						: tCount(Math.floor(total.seconds / 60), 'dwDailyLimitMessageTpl',
+							'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
+							'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.'))
 						.replace('{minutes}', () => minutes),
-					hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
+					hint: pendingHint || t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
 					buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
 					onDismiss: () => this._setCapDismissDate(todayKey),
 					onSnooze: () => this._snoozeCap()
@@ -20012,14 +20569,17 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				return true;
 			},
 			_saveToday(state, key = 'dwWatchTimeToday') {
-				appState.settings[key] = state;
+				const inMemory = keepLedgersInMemory();
+				if (inMemory) this._memoryLedgers[key] = state;
+				else appState.settings[key] = state;
 				if (key === 'shortsWatchTimeToday') {
 					globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(
 						globalThis.document,
-						appState.settings,
+						inMemory ? { ...appState.settings, shortsWatchTimeToday: state } : appState.settings,
 						t
 					);
 				}
+				if (inMemory) return;
 				if (typeof settingsManager !== 'undefined' && settingsManager.save) {
 					try { settingsManager.save(appState.settings); } catch (e) {
 						DebugManager.log('DigitalWellbeing', `save failed: ${e.message}`);
@@ -20057,6 +20617,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				o.className = 'ytkit-wellbeing-overlay';
 				o.dataset.kind = kind;
 				o.dataset.locked = locked ? 'true' : 'false';
+				const blackFirst = appState.settings.dwBlackScreenFirst === true;
+				if (blackFirst) o.dataset.phase = 'black';
 				const card = document.createElement('div');
 				card.className = 'ytkit-wellbeing-card';
 				card.dataset.kind = kind;
@@ -20156,9 +20718,23 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					if (!locked && pressedHere && event.target === o) dismissOverlay();
 				});
 				o.showModal();
-				requestAnimationFrame(() => button.focus({ preventScroll: true }));
+				const focusButton = () => button.focus({ preventScroll: true });
+				if (!blackFirst) {
+					requestAnimationFrame(focusButton);
+					return;
+				}
+				this._blackTimer = setTimeout(() => {
+					this._blackTimer = null;
+					if (this._overlay !== o) return;
+					o.dataset.phase = 'card';
+					focusButton();
+				}, BLACK_HOLD_MS);
 			},
+			_holdEnded: false,
 			_tick() {
+				this._syncCapLock();
+				if (this._holdEnded && appState.settings.digitalWellbeing !== true) return;
+				this._holdEnded = false;
 				this._count();
 				this._setDim(this._dimStep());
 			},
@@ -20180,7 +20756,10 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				const steps = [near(seconds('dwBreakIntervalMin'), watched - this._sessionStart, 0)];
 				const capBlocks = this._capBlocks();
 				if (capBlocks || this._getCapDismissDate() !== this._todayKey()) {
-					steps.push(near(seconds('dwDailyCapMin'), watched, capBlocks ? 0 : this._capSnoozeLeft()));
+					const rules = this._rules();
+					const snoozeLeft = capBlocks ? 0 : this._capSnoozeLeft();
+					steps.push(near(rules.daily * 60, watched, snoozeLeft));
+					if (rules.weekly > 0) steps.push(near(rules.weekly * 60, this._loadWeek().seconds, snoozeLeft));
 				}
 				if (this._isShortsRoute()) {
 					const shorts = this._loadShortsToday();
@@ -20243,13 +20822,23 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				if (!this._sessionStart) this._sessionStart = today.seconds ?? 0;
 				const sessionElapsed = today.seconds - this._sessionStart;
 				const breakEvery = (parseInt(appState.settings.dwBreakIntervalMin) || 0) * 60;
-				const dailyCap   = (parseInt(appState.settings.dwDailyCapMin) || 0) * 60;
+				const rules = this._rules();
+				const dailyCap = rules.daily * 60;
+				const weeklyCap = rules.weekly * 60;
 				const todayKey = this._todayKey();
 				const capDismissedDate = this._getCapDismissDate();
-				if (dailyCap > 0 && today.seconds >= dailyCap && !this._overlay
-					&& (this._capBlocks() || (capDismissedDate !== todayKey && !this._capSnoozeLeft()))) {
+				const capDue = !this._overlay
+					&& (this._capBlocks() || (capDismissedDate !== todayKey && !this._capSnoozeLeft()));
+				if (capDue && dailyCap > 0 && today.seconds >= dailyCap) {
 					this._showDailyCapOverlay(today, dailyCap, todayKey);
 					return;
+				}
+				if (capDue && weeklyCap > 0) {
+					const week = this._loadWeek();
+					if (week.seconds >= weeklyCap) {
+						this._showDailyCapOverlay(week, weeklyCap, todayKey, true);
+						return;
+					}
 				}
 				if (shortsActive && this._showShortsLimitOverlay(shortsToday, shortsLimit)) return;
 				if (breakEvery > 0 && sessionElapsed >= breakEvery && !this._overlay) {
@@ -20268,7 +20857,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				}
 			},
 			init() {
-				this._styleEl = injectStyle(`.ytkit-wellbeing-overlay{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;color:inherit;padding:max(24px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:radial-gradient(circle at top,rgba(99,102,241,0.12),transparent 28%),rgba(8,11,16,0.86);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;animation:ytkit-wb-fade 220ms ease-out}.ytkit-wellbeing-overlay::backdrop{background:transparent}@keyframes ytkit-wb-fade{from{opacity:0}to{opacity:1}}.ytkit-wellbeing-card{width:min(480px,calc(100vw - 24px));display:grid;gap:14px;padding:22px 22px 20px;border-radius:12px;border:1px solid rgba(137,180,250,0.2);background:radial-gradient(circle at top right,rgba(137,180,250,0.16),transparent 36%),linear-gradient(180deg,rgba(23,30,42,0.98),rgba(10,14,21,0.98));color:#e2e8f0;box-shadow:0 26px 64px rgba(0,0,0,0.46);text-align:left}.ytkit-wellbeing-card[data-kind="cap"]{border-color:rgba(251,191,36,0.24);background:radial-gradient(circle at top right,rgba(251,191,36,0.16),transparent 38%),linear-gradient(180deg,rgba(30,24,16,0.98),rgba(15,11,8,0.98))}.ytkit-wellbeing-card[data-kind="shorts-limit"]{border-color:rgba(167,139,250,0.3);background:radial-gradient(circle at top right,rgba(167,139,250,0.18),transparent 38%),linear-gradient(180deg,rgba(27,22,45,0.98),rgba(12,10,23,0.98))}.ytkit-wellbeing-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ytkit-wellbeing-eyebrow,.ytkit-wellbeing-badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}.ytkit-wellbeing-eyebrow{color:rgba(226,232,240,0.72)}.ytkit-wellbeing-badge{color:rgba(255,255,255,0.92)}.ytkit-wellbeing-icon-wrap{display:grid;place-items:center;width:64px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02)),rgba(255,255,255,0.03)}.ytkit-wellbeing-icon{font-size:34px;line-height:1}.ytkit-wellbeing-title{margin:0;color:rgba(248,250,252,0.96);font:700 27px/1.12 'Roboto',system-ui,sans-serif;letter-spacing:0;text-wrap:balance}.ytkit-wellbeing-msg{margin:0;font-size:15px;line-height:1.65;color:rgba(226,232,240,0.74);text-wrap:pretty}.ytkit-wellbeing-hint{margin:-4px 0 0;color:rgba(226,232,240,0.62);font-size:12px;line-height:1.55;text-wrap:pretty}.ytkit-wellbeing-actions{display:flex;flex-wrap:wrap;gap:10px}.ytkit-wellbeing-btn{appearance:none;-webkit-appearance:none;justify-self:start;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(137,180,250,0.18);background:linear-gradient(135deg,#89b4fa,#b4befe);color:#141a26;font:700 14px 'Roboto',system-ui,sans-serif;letter-spacing:0.01em;cursor:pointer;touch-action:manipulation;transition:transform 120ms ease,box-shadow 160ms ease,filter 160ms ease}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn{border-color:rgba(251,191,36,0.18);background:linear-gradient(135deg,#fbbf24,#fde68a);color:#1f140f}.ytkit-wellbeing-card[data-kind] .ytkit-wellbeing-btn--quiet{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#f8fafc}.ytkit-wellbeing-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}@media (max-width:560px){.ytkit-wellbeing-card{padding:18px 18px 16px;border-radius:12px}.ytkit-wellbeing-title{font-size:24px}.ytkit-wellbeing-btn{width:100%;justify-self:stretch;justify-content:center}}html[data-ytkit-wind-down]{--ytkit-wind-down:0}html[data-ytkit-wind-down="1"]{--ytkit-wind-down:1}html[data-ytkit-wind-down="2"]{--ytkit-wind-down:2}html[data-ytkit-wind-down="3"]{--ytkit-wind-down:3}html[data-ytkit-wind-down="4"]{--ytkit-wind-down:4}html[data-ytkit-wind-down="5"]{--ytkit-wind-down:5}html[data-ytkit-wind-down] body::after,html[data-ytkit-wind-down] .html5-video-player::before{content:'';position:fixed;inset:0;z-index:2147480000;pointer-events:none;forced-color-adjust:none;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.04));transition:background-color 800ms linear}html[data-ytkit-wind-down] .html5-video-player::before{position:absolute;z-index:11;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.12))}html[data-ytkit-wind-down] :is(yt-image,yt-thumbnail-view-model,ytd-thumbnail) img{opacity:calc(1 - var(--ytkit-wind-down) * 0.1);transition:opacity 800ms linear}@media (forced-colors:active),(prefers-contrast:more){html[data-ytkit-wind-down] body::after{display:none}}@media (prefers-reduced-motion:reduce){.ytkit-wellbeing-overlay{animation:none}.ytkit-wellbeing-btn{transition:none}.ytkit-wellbeing-btn:hover{transform:none}}`, this.id, true);
+				this._styleEl = injectStyle(`.ytkit-wellbeing-overlay{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;color:inherit;padding:max(24px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:radial-gradient(circle at top,rgba(99,102,241,0.12),transparent 28%),rgba(8,11,16,0.86);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;animation:ytkit-wb-fade 220ms ease-out}.ytkit-wellbeing-overlay::backdrop{background:transparent}@keyframes ytkit-wb-fade{from{opacity:0}to{opacity:1}}.ytkit-wellbeing-overlay[data-phase]{background:#000}.ytkit-wellbeing-overlay[data-phase="black"]{animation:ytkit-wb-black 1500ms ease-in}.ytkit-wellbeing-overlay[data-phase="black"] .ytkit-wellbeing-card{visibility:hidden}.ytkit-wellbeing-overlay[data-phase="card"]{animation:none}.ytkit-wellbeing-overlay[data-phase="card"] .ytkit-wellbeing-card{animation:ytkit-wb-fade 220ms ease-out}@keyframes ytkit-wb-black{from{background-color:rgba(0,0,0,0)}to{background-color:#000}}.ytkit-wellbeing-card{width:min(480px,calc(100vw - 24px));display:grid;gap:14px;padding:22px 22px 20px;border-radius:12px;border:1px solid rgba(137,180,250,0.2);background:radial-gradient(circle at top right,rgba(137,180,250,0.16),transparent 36%),linear-gradient(180deg,rgba(23,30,42,0.98),rgba(10,14,21,0.98));color:#e2e8f0;box-shadow:0 26px 64px rgba(0,0,0,0.46);text-align:left}.ytkit-wellbeing-card[data-kind="cap"]{border-color:rgba(251,191,36,0.24);background:radial-gradient(circle at top right,rgba(251,191,36,0.16),transparent 38%),linear-gradient(180deg,rgba(30,24,16,0.98),rgba(15,11,8,0.98))}.ytkit-wellbeing-card[data-kind="shorts-limit"]{border-color:rgba(167,139,250,0.3);background:radial-gradient(circle at top right,rgba(167,139,250,0.18),transparent 38%),linear-gradient(180deg,rgba(27,22,45,0.98),rgba(12,10,23,0.98))}.ytkit-wellbeing-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ytkit-wellbeing-eyebrow,.ytkit-wellbeing-badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}.ytkit-wellbeing-eyebrow{color:rgba(226,232,240,0.72)}.ytkit-wellbeing-badge{color:rgba(255,255,255,0.92)}.ytkit-wellbeing-icon-wrap{display:grid;place-items:center;width:64px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02)),rgba(255,255,255,0.03)}.ytkit-wellbeing-icon{font-size:34px;line-height:1}.ytkit-wellbeing-title{margin:0;color:rgba(248,250,252,0.96);font:700 27px/1.12 'Roboto',system-ui,sans-serif;letter-spacing:0;text-wrap:balance}.ytkit-wellbeing-msg{margin:0;font-size:15px;line-height:1.65;color:rgba(226,232,240,0.74);text-wrap:pretty}.ytkit-wellbeing-hint{margin:-4px 0 0;color:rgba(226,232,240,0.62);font-size:12px;line-height:1.55;text-wrap:pretty}.ytkit-wellbeing-actions{display:flex;flex-wrap:wrap;gap:10px}.ytkit-wellbeing-btn{appearance:none;-webkit-appearance:none;justify-self:start;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(137,180,250,0.18);background:linear-gradient(135deg,#89b4fa,#b4befe);color:#141a26;font:700 14px 'Roboto',system-ui,sans-serif;letter-spacing:0.01em;cursor:pointer;touch-action:manipulation;transition:transform 120ms ease,box-shadow 160ms ease,filter 160ms ease}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn{border-color:rgba(251,191,36,0.18);background:linear-gradient(135deg,#fbbf24,#fde68a);color:#1f140f}.ytkit-wellbeing-card[data-kind] .ytkit-wellbeing-btn--quiet{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#f8fafc}.ytkit-wellbeing-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}@media (max-width:560px){.ytkit-wellbeing-card{padding:18px 18px 16px;border-radius:12px}.ytkit-wellbeing-title{font-size:24px}.ytkit-wellbeing-btn{width:100%;justify-self:stretch;justify-content:center}}html[data-ytkit-wind-down]{--ytkit-wind-down:0}html[data-ytkit-wind-down="1"]{--ytkit-wind-down:1}html[data-ytkit-wind-down="2"]{--ytkit-wind-down:2}html[data-ytkit-wind-down="3"]{--ytkit-wind-down:3}html[data-ytkit-wind-down="4"]{--ytkit-wind-down:4}html[data-ytkit-wind-down="5"]{--ytkit-wind-down:5}html[data-ytkit-wind-down] body::after,html[data-ytkit-wind-down] .html5-video-player::before{content:'';position:fixed;inset:0;z-index:2147480000;pointer-events:none;forced-color-adjust:none;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.04));transition:background-color 800ms linear}html[data-ytkit-wind-down] .html5-video-player::before{position:absolute;z-index:11;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.12))}html[data-ytkit-wind-down] :is(yt-image,yt-thumbnail-view-model,ytd-thumbnail) img{opacity:calc(1 - var(--ytkit-wind-down) * 0.1);transition:opacity 800ms linear}@media (forced-colors:active),(prefers-contrast:more){html[data-ytkit-wind-down] body::after{display:none}}@media (prefers-reduced-motion:reduce){.ytkit-wellbeing-overlay,.ytkit-wellbeing-overlay[data-phase="black"],.ytkit-wellbeing-overlay[data-phase="card"] .ytkit-wellbeing-card{animation:none}.ytkit-wellbeing-btn{transition:none}.ytkit-wellbeing-btn:hover{transform:none}}`, this.id, true);
+				this._syncCapLock();
 				this._timer = setInterval(() => this._tick(), 1000);
 				this._flushHandler = () => {
 					this._flushToday();
@@ -20299,6 +20889,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					document.removeEventListener('keydown', this._overlayKeyHandler, true);
 					this._overlayKeyHandler = null;
 				}
+				clearTimeout(this._blackTimer);
+				this._blackTimer = null;
 				this._overlay?.remove(); this._overlay = null;
 				this._overlayReturnFocus = null;
 				this._styleEl?.remove(); this._styleEl = null;
@@ -20306,6 +20898,9 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				this._pendingSeconds = 0;
 				this._pendingShortsSeconds = 0;
 				this._lastTodayKey = null;
+				this._capRules = null;
+				this._capPendingUntil = 0;
+				this._holdEnded = false;
 			}
 		};
 	}
@@ -20327,15 +20922,76 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			destroy() {}
 		};
 	}
+	function createCapLockSettings({ t = (_key, fallback) => fallback } = {}) {
+		const minutes = (value) => (Number(value) > 0
+			? t('rangeMinutesTpl', '{count} min').replace('{count}', String(value))
+			: t('toggleStateOff', 'Off'));
+		return [
+			{
+				id: 'dwWeeklyCapMin',
+				name: t('feature_dwWeeklyCapMin_name', 'Weekly Watch Limit'),
+				description: t('feature_dwWeeklyCapMin_desc', 'How many minutes a week you want to watch, or 0 for no weekly limit. It works like the daily limit and uses the same action. Weeks start on Sunday or Monday, the way your browser\'s language has it.'),
+				group: 'Advanced',
+				icon: 'timer',
+				isSubFeature: true,
+				parentId: 'digitalWellbeing',
+				type: 'range',
+				min: 0,
+				max: 3000,
+				step: 30,
+				formatValue: minutes,
+				init() {},
+				destroy() {}
+			},
+			{
+				id: 'dwCapLockHours',
+				name: t('feature_dwCapLockHours_name', 'Lock My Limits'),
+				description: t('feature_dwCapLockHours_desc', 'Makes a looser change to your daily or weekly limit wait this many hours before it applies. That covers a higher limit or none, Snooze in place of Hard block, a shorter lock and turning Digital Wellbeing off. A stricter change applies right away.'),
+				group: 'Advanced',
+				icon: 'shield-check',
+				isSubFeature: true,
+				parentId: 'digitalWellbeing',
+				type: 'range',
+				min: 0,
+				max: 168,
+				step: 1,
+				formatValue: (value) => (Number(value) > 0
+					? t('rangeHoursTpl', '{count} hr').replace('{count}', String(value))
+					: t('toggleStateOff', 'Off')),
+				init() {},
+				destroy() {}
+			}
+		];
+	}
+	function createBlackScreenSetting({ t = (_key, fallback) => fallback } = {}) {
+		return {
+			id: 'dwBlackScreenFirst',
+			name: t('feature_dwBlackScreenFirst_name', 'Black Screen Before a Reminder'),
+			description: t('feature_dwBlackScreenFirst_desc', 'Fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on, it cuts to black without the fade.'),
+			group: 'Advanced',
+			icon: 'moon',
+			isSubFeature: true,
+			parentId: 'digitalWellbeing',
+			init() {},
+			destroy() {}
+		};
+	}
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.digitalWellbeing = Object.freeze({
 		createDigitalWellbeingFeature,
-		createDailyCapModeSetting
+		createDailyCapModeSetting,
+		createCapLockSettings,
+		createBlackScreenSetting
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
 			createDigitalWellbeingFeature,
-			createDailyCapModeSetting
+			createDailyCapModeSetting,
+			createCapLockSettings,
+			createBlackScreenSetting,
+			resolveCapLock,
+			capRules,
+			weekKey
 		};
 	}
 })();
@@ -20722,6 +21378,10 @@ function panelLanguage() {
 		const extApi = globalThis.browser || (typeof chrome !== 'undefined' ? chrome : null);
 		return (_i18n?.overrideLocale || extApi?.i18n?.getUILanguage?.() || 'en').split(/[-_]/)[0].toLowerCase();
 	}
+function ledgerSettings() {
+		const view = typeof getFeatureById === 'function' ? getFeatureById('digitalWellbeing')?.ledgerSettings?.() : null;
+		return view && typeof view === 'object' ? view : appState.settings;
+	}
 function isSettingsPanelOpen() {
 		return !!document.body?.classList.contains(PANEL_OPEN_CLASS);
 	}
@@ -20730,7 +21390,7 @@ function setSettingsPanelOpen(open) {
 		const wasOpen = isSettingsPanelOpen();
 		if (open && !document.getElementById('ytkit-settings-panel')) buildSettingsPanel();
 		if (open) {
-			globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, appState.settings, t);
+			globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, ledgerSettings(), t);
 		}
 		const panel = document.getElementById('ytkit-settings-panel');
 		if (open && !wasOpen && document.activeElement instanceof HTMLElement && !panel?.contains(document.activeElement)) {
@@ -21009,7 +21669,7 @@ function buildSettingsPanel() {
 		const createShortsLedgerPresentation = globalThis.YTKitCore?.createShortsLedgerPresentation;
 		if (typeof createShortsLedgerPresentation === 'function'
 			&& !panelFeatureList.some((feature) => feature.id === 'shortsWatchTimeToday')) {
-			panelFeatureList.push(createShortsLedgerPresentation(appState.settings, t));
+			panelFeatureList.push(createShortsLedgerPresentation(ledgerSettings(), t));
 		}
 		const featuresByCategory = groupFeaturesBySettingsPresentation(
 			panelFeatureList,
@@ -23335,7 +23995,7 @@ function buildSettingsPanel() {
 				try { destroyFeatureLifecycle(feature, reason); } catch (err) {
 					DebugManager.log('Reset', `Destroy failed for "${feature.id}": ${err.message}`);
 				}
-				if (on) {
+				if (on || feature.holdsOn?.(appState.settings) === true) {
 					try { initFeatureLifecycle(feature, reason); } catch (err) {
 						DebugManager.log('Reset', `Init failed for "${feature.id}": ${err.message}`);
 					}
@@ -24484,7 +25144,7 @@ function updateAllToggleStates() {
 		document.querySelectorAll('.ytkit-feature-custom').forEach((controls) => {
 			if (appState.settings[controls.dataset.followsSetting] !== false) controls._ytkitRefresh?.();
 		});
-		globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, appState.settings, t);
+		globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, ledgerSettings(), t);
 		document.querySelectorAll('[data-follows-setting]').forEach((note) => {
 			note.hidden = appState.settings[note.dataset.followsSetting] === false;
 		});
@@ -24611,7 +25271,7 @@ function attachUIEventListeners() {
 				}
 				return;
 			}
-			const reloadImportedLists = (source) => {
+			const reloadImportedLists = (source, replacedKeys) => {
 				const lists = [
 					[STORAGE_KEYS.settings, settingsManager.defaults],
 					[STORAGE_KEYS.hiddenVideos, []],
@@ -24622,6 +25282,9 @@ function attachUIEventListeners() {
 					[STORAGE_KEYS.importedFilterRules, []],
 					[STORAGE_KEYS.bookmarks, {}]
 				];
+				if (STORAGE_KEYS.watchTime && Array.isArray(replacedKeys) && replacedKeys.includes(STORAGE_KEYS.watchTime)) {
+					lists.push([STORAGE_KEYS.watchTime, { days: {}, total: 0 }]);
+				}
 				handleExternalStorageChanges(Object.fromEntries(lists.map(([key, fallback]) => [
 					key, { newValue: StorageManager.get(key, fallback) }
 				])), source, { forceApplyLocal: true });
@@ -24630,7 +25293,7 @@ function attachUIEventListeners() {
 				handleFileImport(async (content) => {
 					const result = await settingsManager.importAllSettingsDetailed(content);
 					if (result?.ok) {
-						reloadImportedLists('import');
+						reloadImportedLists('import', result.replacedKeys);
 						showToast(result.message, '#22c55e', {
 							duration: 8,
 							action: {
@@ -24638,7 +25301,7 @@ function attachUIEventListeners() {
 								onClick: async () => {
 									const undo = await settingsManager.undoLastSettingsImport();
 									if (undo?.ok) {
-										reloadImportedLists('import-undo');
+										reloadImportedLists('import-undo', undo.replacedKeys);
 										showToast(undo.message, '#6b7280', { duration: 4, tone: 'neutral' });
 										setPanelStatus(undo.message, 'warn');
 									} else {
@@ -25132,7 +25795,7 @@ function attachUIEventListeners() {
 								console.error(`[YTKit] Error initializing "${featureId}":`, err);
 								DebugManager.log('Toggle', `Init failed for "${featureId}": ${err.message}`);
 							}
-						} else {
+						} else if (feature.holdsOn?.(appState.settings) !== true) {
 							try { destroyFeatureLifecycle(feature, 'toggle'); } catch(err) {
 								console.error(`[YTKit] Error destroying "${featureId}":`, err);
 								DebugManager.log('Toggle', `Destroy failed for "${featureId}": ${err.message}`);
@@ -30401,7 +31064,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				this._btn = btn;
 			},
 			async _removeWatched(btn) {
-				if (!doc) return;
+				if (!doc || !this._isWatchLater()) return;
 				btn.disabled = true;
 				btn.setAttribute?.('aria-busy', 'true');
 				btn.textContent = t('watchLaterScanning', 'Scanning…');
@@ -30419,16 +31082,15 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 						return;
 					}
 					let removed = 0;
-					const startedOnWatchLater = this._isWatchLater();
+					const here = () => !this._destroyed && this._isWatchLater();
 					for (let i = 0; i < targets.length; i++) {
-						if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
+						if (!here()) break;
 						btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
 							.replace('{current}', String(i + 1))
 							.replace('{total}', String(targets.length));
 						const videoId = targets[i];
 						const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, videoId);
 						if (!row) continue;
-						const here = () => !this._destroyed && (!startedOnWatchLater || this._isWatchLater());
 						if (await removePlaylistRow(row, { videoId, alive: here })) removed++;
 						else if (!here()) break;
 						await new Promise(r => setTimeout(r, 350));
@@ -30462,6 +31124,10 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				const css = `.ytkit-wl-cleanup{margin-inline-start:8px;padding:8px 14px;background:#7f1d1d;color:#fecaca;border:1px solid #991b1b;border-radius:6px;font:600 13px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-wl-cleanup:hover{background:#991b1b;color:#fff}.ytkit-wl-cleanup:disabled{opacity:.7;cursor:progress}.ytkit-wl-cleanup:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}html:not([dark]) .ytkit-wl-cleanup{background:#fee2e2;color:#991b1b;border-color:rgba(153,27,27,0.4)}html:not([dark]) .ytkit-wl-cleanup:hover{background:#fecaca;color:#7f1d1d}`;
 				this._styleEl = injectStyle(css, this.id, true);
 				this._navRule = () => {
+					if (!this._isWatchLater()) {
+						(this._btn || doc?.getElementById?.('ytkit-wl-cleanup'))?.remove?.();
+						this._btn = null;
+					}
 					if (this._navTimer) clearTimeout(this._navTimer);
 					this._navTimer = setTimeout(() => {
 						this._navTimer = null;
@@ -30527,9 +31193,9 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			_matched: null,
 			_running: false,
 			_undoRunning: false,
-			_lastSessionId: null,
 			_sessionSequence: 0,
 			_undoAllBtn: null,
+			_shownRecovery: null,
 			_UNDO_BATCH_LIMIT: 25,
 			_AGE_FETCH_LIMIT: 25,
 			_AGE_PACE_MS: 100,
@@ -30814,9 +31480,15 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 			},
 			_exportScan(format) {
-				const entries = this._scanRows().map(({ videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt }) => (
+				this._refreshPreview();
+				const rows = Array.isArray(this._matched) ? this._matched : this._scanRows();
+				const entries = rows.map(({ videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt }) => (
 					{ videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt, url: `https://www.youtube.com/watch?v=${videoId}` }
 				));
+				if (!entries.length) {
+					showToast(t('wlwbEmptyTitle', 'No videos in this view'), '#f59e0b', { duration: 3, tone: 'warning' });
+					return;
+				}
 				const stamp = new Date().toISOString().slice(0, 10);
 				if (format === 'csv') {
 					const head = 'videoId,title,channel,durationSec,watchedPct,watchedState,ageDays,publishedAt,url';
@@ -30851,7 +31523,6 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					url: `https://www.youtube.com/watch?v=${videoId}`
 				}));
 				storageWriteJSON(this._LOG_KEY, [...current, ...records].slice(-500));
-				this._lastSessionId = sessionId;
 				return sessionId;
 			},
 			_readRemovalLog() {
@@ -30862,9 +31533,6 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				return this._readRemovalLog()
 					.filter(entry => entry?.videoId && !entry.restoredAt)
 					.sort((a, b) => (Number(b.removedAt) || 0) - (Number(a.removedAt) || 0));
-			},
-			_latestSessionId() {
-				return this._recoverableLog().find(entry => entry.sessionId)?.sessionId || null;
 			},
 			_updateRemovalLogEntry(entry, update) {
 				const log = this._readRemovalLog();
@@ -30877,12 +31545,16 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				storageWriteJSON(this._LOG_KEY, log.slice(-500));
 				return true;
 			},
+			_recoveryKey(entry) {
+				return entry?.id ? `id:${entry.id}` : `${entry?.videoId}|${entry?.removedAt}`;
+			},
 			_renderRecovery() {
 				if (!this._panel || !doc) return;
 				const status = this._panel.querySelector('.ytkit-wlwb-recovery-status');
 				const list = this._panel.querySelector('.ytkit-wlwb-recovery-list');
 				if (!status || !list) return;
 				const entries = this._recoverableLog().slice(0, this._UNDO_BATCH_LIMIT);
+				this._shownRecovery = new Set(entries.map(entry => this._recoveryKey(entry)));
 				status.textContent = entries.length
 					? tCount(entries.length, 'wlwbRecoveryStatusTpl',
 						'{count} removed video is available to restore.',
@@ -30950,7 +31622,11 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					body
 				});
 				if (!response.ok) throw new Error(`YouTube returned HTTP ${response.status}`);
-				return response.json();
+				const data = await response.json();
+				if (!String(data?.status || '').includes('SUCCEEDED')) {
+					throw new Error('YouTube did not change Watch Later');
+				}
+				return data;
 			},
 			async _restoreEntry(entry, { silent = false } = {}) {
 				if (!entry?.videoId || entry.restoredAt) return false;
@@ -30979,9 +31655,9 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			},
 			async _undoSession(sessionId = null) {
 				if (this._undoRunning) return 0;
-				const targetSession = sessionId || this._lastSessionId || this._latestSessionId();
+				const shown = !sessionId && this._shownRecovery instanceof Set ? this._shownRecovery : null;
 				const entries = this._recoverableLog()
-					.filter(entry => !targetSession || entry.sessionId === targetSession)
+					.filter(entry => (sessionId ? entry.sessionId === sessionId : !shown || shown.has(this._recoveryKey(entry))))
 					.slice(0, this._UNDO_BATCH_LIMIT);
 				if (!entries.length) {
 					showToast(t('wlwbNothingToUndo', 'No removed Watch Later videos are waiting for Undo.'), '#f59e0b', {
@@ -30991,6 +31667,8 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					return 0;
 				}
 				this._undoRunning = true;
+				this._renderRecovery();
+				this._undoAllBtn?.setAttribute?.('aria-busy', 'true');
 				let restored = 0;
 				try {
 					for (const entry of entries) {
@@ -30998,6 +31676,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					}
 				} finally {
 					this._undoRunning = false;
+					this._undoAllBtn?.removeAttribute?.('aria-busy');
 				}
 				this._renderRecovery();
 				showToast(tCount(entries.length, 'wlwbRestoredBatchTpl',
@@ -31030,14 +31709,15 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				this._running = true;
 				runBtn.disabled = true;
 				const removed = [];
+				let attempted = 0;
 				let sessionId = null;
 				try {
 					for (let i = 0; i < batch.length; i++) {
 						if (!this._isWatchLater() || !this._panel?.isConnected) break;
+						attempted++;
 						runBtn.textContent = t('wlwbRemovingTpl', `Removing ${i + 1} / ${batch.length}…`)
 							.replace('{current}', String(i + 1))
 							.replace('{total}', String(batch.length));
-						if (!batch[i].row.isConnected) continue;
 						const ok = await this._removeRow(batch[i]);
 						if (ok) removed.push(batch[i]);
 					}
@@ -31059,12 +31739,33 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 						onClick: () => this._undoSession(sessionId)
 					};
 				}
-				showToast(tCount(removed.length, 'wlwbRemovedToastTpl',
-					'Removed {count} video{remaining}. Recovery list is in the removal log.',
-					'Removed {count} videos{remaining}. Recovery list is in the removal log.')
-					.replace('{count}', String(removed.length))
-					.replace('{remaining}', remainingNote), '#22c55e', toastOptions);
+				const failed = attempted - removed.length;
+				const failedNote = failed > 0
+					? tCount(failed, 'watchLaterRemoveFailed',
+						'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
+						'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
+						.replace('{count}', String(failed))
+					: '';
+				const removedText = removed.length
+					? tCount(removed.length, 'wlwbRemovedToastTpl',
+						'Removed {count} video{remaining}. Recovery list is in the removal log.',
+						'Removed {count} videos{remaining}. Recovery list is in the removal log.')
+						.replace('{count}', String(removed.length))
+						.replace('{remaining}', remainingNote)
+					: '';
+				if (failed > 0) toastOptions.tone = 'warning';
+				if (removedText || failedNote) showToast([removedText, failedNote].filter(Boolean).join(' '), failed > 0 ? '#f59e0b' : '#22c55e', toastOptions);
 				this._refreshPreview();
+			},
+			_closeForOtherPage() {
+				(this._btn || doc?.getElementById?.('ytkit-wl-workbench'))?.remove?.();
+				this._btn = null;
+				this._panel?.remove?.();
+				this._panel = null;
+				this._undoAllBtn = null;
+				this._matched = null;
+				this._ageHydrationToken++;
+				this._ageHydrating = false;
 			},
 			_togglePanel() {
 				if (!doc) return;
@@ -31211,6 +31912,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			init() {
 				this._styleEl = injectStyle(`.ytkit-wlwb-open{margin-inline-start:8px;padding:8px 14px;background:var(--yt-spec-badge-chip-background,#1f2430);color:var(--yt-spec-text-primary,#dbeafe);border:1px solid var(--yt-spec-10-percent-layer,#334155);border-radius:6px;font:600 13px/1 system-ui;cursor:pointer}.ytkit-wlwb-open:hover{background:var(--yt-spec-10-percent-layer,#334155);color:var(--yt-spec-text-primary,#fff)}.ytkit-wlwb-panel{position:fixed;inset-inline-end:18px;bottom:18px;z-index:9999;width:min(400px,calc(100vw - 32px));max-height:70vh;display:flex;flex-direction:column;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));border-radius:12px;background:var(--yt-spec-menu-background,rgba(18,18,22,0.97));color:var(--yt-spec-text-primary,#fff);box-shadow:0 10px 30px rgba(0,0,0,0.5);overflow:hidden;box-sizing:border-box}.ytkit-wlwb-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.1));font-size:13px;font-weight:600}.ytkit-wlwb-header button{border:none;background:transparent;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.7));cursor:pointer;font-size:14px}.ytkit-wlwb-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px}.ytkit-wlwb-controls input,.ytkit-wlwb-controls select{padding:6px 8px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.16));border-radius:6px;background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#fff);font-size:12px}.ytkit-wlwb-status{padding:0 12px 6px;font-size:11.5px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65))}.ytkit-wlwb-list{flex:1;overflow-y:auto;padding:4px 0;min-height:60px}.ytkit-wlwb-empty{display:flex;flex-direction:column;gap:4px;margin:6px 12px 10px;padding:12px;border:1px dashed var(--yt-spec-10-percent-layer,rgba(255,255,255,0.16));border-radius:8px;background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04))}.ytkit-wlwb-empty strong{color:var(--yt-spec-text-primary,#fff);font-size:12.5px}.ytkit-wlwb-empty span{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65));font-size:11.5px;line-height:1.4}.ytkit-wlwb-row{display:flex;justify-content:space-between;gap:8px;padding:4px 12px;font-size:12px}.ytkit-wlwb-row span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytkit-wlwb-meta{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.55))}.ytkit-wlwb-recovery{border-top:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.1));max-height:180px;overflow-y:auto;padding:8px 12px}.ytkit-wlwb-recovery-header{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;font-weight:600}.ytkit-wlwb-recovery-status{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.58));font-weight:400;text-align:end}.ytkit-wlwb-recovery-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;font-size:11.5px}.ytkit-wlwb-recovery-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytkit-wlwb-recovery-row button{flex:none;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.16));border-radius:6px;background:transparent;color:var(--yt-spec-text-primary,#fff);font-size:11px;padding:3px 7px;cursor:pointer}.ytkit-wlwb-actions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.1))}.ytkit-wlwb-actions button{border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.16));border-radius:6px;background:transparent;color:var(--yt-spec-text-primary,#fff);font-size:11.5px;padding:5px 9px;cursor:pointer}.ytkit-wlwb-actions button:hover:not(:disabled){border-color:rgba(255,143,64,0.7)}.ytkit-wlwb-actions button:disabled{opacity:0.6;cursor:progress}.ytkit-wlwb-panel button:focus-visible,.ytkit-wlwb-panel input:focus-visible,.ytkit-wlwb-panel select:focus-visible,.ytkit-wlwb-open:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#ff8f40);outline-offset:2px}html:not([dark]) .ytkit-wlwb-recovery-row{color:var(--yt-spec-text-primary,#1f2937)}html:not([dark]) .ytkit-wlwb-recovery-status{color:var(--yt-spec-text-secondary,#4b5563)}html:not([dark]) .ytkit-wlwb-recovery-row button{color:var(--yt-spec-text-primary,#1f2937)}@media (forced-colors:active){.ytkit-wlwb-panel,.ytkit-wlwb-open{border:1px solid ButtonText}}`, this.id, true);
 				this._navRule = () => {
+					if (!this._isWatchLater()) this._closeForOtherPage();
 					clearTimeout(this._injectTimer);
 					this._injectTimer = setTimeout(() => { this._injectTimer = null; this._injectButton(); }, 1500);
 				};
@@ -31226,7 +31928,6 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				this._navRule = null;
 				this._matched = null;
 				this._undoAllBtn = null;
-				this._lastSessionId = null;
 				this._ageHydrationToken++;
 				this._ageHydrating = false;
 				this._ageCache = null;
@@ -31252,6 +31953,9 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 	'use strict';
 	const MODEL_INPUT_CHARS = 4000;
 	const MIN_TRANSCRIPT_CHARS = 50;
+	const MAX_SUMMARY_PARTS = 6;
+	const QUOTA_MARGIN = 0.9;
+	const PARTS_CONTEXT = 'These are summaries of consecutive parts of one video, in order.';
 	const MIN_KEY_LINES = 3;
 	const MAX_KEY_LINES = 8;
 	const SECONDS_PER_KEY_LINE = 150;
@@ -31402,6 +32106,11 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 		const passages = buildPassages(segments);
 		const whole = passages.map((passage) => passage.text).join(' ');
 		if (whole.length <= limit) return whole;
+		const kept = keptPassages(passages, limit, options);
+		if (!kept.length) return whole.slice(0, limit);
+		return kept.map((passage) => passage.text).join(' ');
+	}
+	function keptPassages(passages, limit, options = {}) {
 		const scored = scorePassages(passages, options);
 		const share = limit / STRETCHES;
 		const stretchOf = stretchReader(scored, STRETCHES);
@@ -31422,8 +32131,57 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 			if (used[stretchOf(passage)] + passage.text.length + 1 <= share) take(passage);
 		}
 		for (const passage of ranked) if (!kept.has(passage.index)) take(passage);
-		if (!kept.size) return whole.slice(0, limit);
-		return passages.filter((_passage, index) => kept.has(index)).map((passage) => passage.text).join(' ');
+		return passages.filter((_passage, index) => kept.has(index));
+	}
+	function readQuota(summarizer) {
+		const quota = Number(summarizer?.inputQuota);
+		if (typeof summarizer?.measureInputUsage !== 'function') return 0;
+		return Number.isFinite(quota) && quota > 0 ? quota : 0;
+	}
+	function splitPassages(passages, maxChars) {
+		const parts = [];
+		let current = [];
+		let size = 0;
+		for (const passage of passages) {
+			const text = passage.text.slice(0, maxChars);
+			if (current.length && size + text.length + 1 > maxChars) {
+				parts.push(current.join(' '));
+				current = [];
+				size = 0;
+			}
+			current.push(text);
+			size += text.length + 1;
+		}
+		if (current.length) parts.push(current.join(' '));
+		return parts;
+	}
+	async function planSummaryParts(summarizer, segments, options = {}) {
+		const quota = readQuota(summarizer);
+		if (!quota) return null;
+		const passages = buildPassages(segments);
+		const whole = passages.map((passage) => passage.text).join(' ');
+		const usage = Number(await summarizer.measureInputUsage(whole, { signal: options.signal }));
+		if (!Number.isFinite(usage) || usage <= 0) return null;
+		if (usage <= quota) return [whole];
+		const partChars = Math.floor(quota * (whole.length / usage) * QUOTA_MARGIN);
+		const longest = passages.reduce((most, passage) => Math.max(most, passage.text.length), 0);
+		const room = partChars - longest - 1;
+		if (room < 200) return [condenseTranscript(segments, { ...options, maxChars: Math.max(200, partChars) })];
+		const pool = whole.length > room * MAX_SUMMARY_PARTS
+			? keptPassages(passages, room * MAX_SUMMARY_PARTS, options)
+			: passages;
+		return splitPassages(pool, partChars).slice(0, MAX_SUMMARY_PARTS);
+	}
+	async function fitToQuota(summarizer, text, quota, options = {}) {
+		let fitted = text;
+		for (let tries = 0; tries < 3; tries += 1) {
+			const usage = Number(await summarizer.measureInputUsage(fitted, options));
+			if (!Number.isFinite(usage) || usage <= quota) return fitted;
+			const cut = Math.floor(fitted.length * (quota / usage) * QUOTA_MARGIN);
+			const space = fitted.lastIndexOf(' ', cut);
+			fitted = fitted.slice(0, space > cut / 2 ? space : cut);
+		}
+		return fitted;
 	}
 	function formatTimestamp(totalSeconds) {
 		const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
@@ -31474,7 +32232,7 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 			_modalLines: null,
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-local-ai-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:16px;box-sizing:border-box;z-index:9100;background:rgba(0,0,0,0.5)}.ytkit-local-ai-modal::backdrop{background:transparent}.ytkit-local-ai-modal__body{display:flex;flex-direction:column;box-sizing:border-box;width:min(640px,100%);max-height:80vh;padding:18px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46}.ytkit-local-ai-modal__body h4{margin:0 0 12px;font:600 16px/1.3 system-ui}.ytkit-local-ai-modal__body pre{min-height:0;margin:0;overflow:auto;white-space:pre-wrap;font:13px/1.5 system-ui}.ytkit-local-ai-modal__body:has(.ytkit-local-ai-lines) pre{flex:none}.ytkit-local-ai-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;min-height:0;margin:10px -4px 0;padding:4px;overflow:auto;list-style:none;font:14px/1.5 system-ui}.ytkit-local-ai-lines li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start}.ytkit-local-ai-line-text{overflow-wrap:anywhere}.ytkit-local-ai-time{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 8px;border:1px solid #52525b;border-radius:6px;color:#93c5fd;text-decoration:none;font:700 12px/1.2 system-ui;font-variant-numeric:tabular-nums}.ytkit-local-ai-time:hover{background:rgba(147,197,253,0.14)}.ytkit-local-ai-modal__close{flex:none;align-self:flex-start;min-height:36px;margin-top:14px;padding:6px 14px;border-radius:6px;border:1px solid #52525b;background:#27272a;color:#e5e7eb;cursor:pointer}.ytkit-local-ai-modal__close:hover{background:#3f3f46}html:not([dark]) .ytkit-local-ai-time{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-local-ai-time:hover{background:#eff6ff}`, 'local-ai');
+				this._styleElement = injectStyle(`.ytkit-local-ai-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:16px;box-sizing:border-box;z-index:9100;background:rgba(0,0,0,0.5)}.ytkit-local-ai-modal::backdrop{background:transparent}.ytkit-local-ai-modal__body{display:flex;flex-direction:column;box-sizing:border-box;width:min(640px,100%);max-height:80vh;padding:18px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46}.ytkit-local-ai-modal__body h4{margin:0 0 12px;font:600 16px/1.3 system-ui}.ytkit-local-ai-modal__body pre{min-height:0;margin:0;overflow:auto;white-space:pre-wrap;font:13px/1.5 system-ui}.ytkit-local-ai-modal__body:has(.ytkit-local-ai-lines) pre{flex:none}.ytkit-local-ai-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;min-height:0;margin:10px -4px 0;padding:4px;overflow:auto;list-style:none;font:14px/1.5 system-ui}.ytkit-local-ai-lines li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start}.ytkit-local-ai-line-text{overflow-wrap:anywhere}.ytkit-local-ai-time{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 8px;border:1px solid #52525b;border-radius:6px;color:#93c5fd;text-decoration:none;font:700 12px/1.2 system-ui;font-variant-numeric:tabular-nums}.ytkit-local-ai-time:hover{background:rgba(147,197,253,0.14)}.ytkit-local-ai-modal__close{flex:none;align-self:flex-start;min-height:36px;margin-top:14px;padding:6px 14px;border-radius:6px;border:1px solid #52525b;background:#27272a;color:#e5e7eb;cursor:pointer}.ytkit-local-ai-modal__close:hover{background:#3f3f46}.ytkit-local-ai-time:focus-visible,.ytkit-local-ai-modal__close:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}html:not([dark]) .ytkit-local-ai-modal__body{background:#fff;color:#0f172a;border-color:#cbd5e1}html:not([dark]) .ytkit-local-ai-modal__close{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}html:not([dark]) .ytkit-local-ai-modal__close:hover{background:#e2e8f0}html:not([dark]) .ytkit-local-ai-time{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-local-ai-time:hover{background:#eff6ff}html:not([dark]) .ytkit-local-ai-time:focus-visible,html:not([dark]) .ytkit-local-ai-modal__close:focus-visible{outline-color:#1d4ed8}@media (forced-colors:active){.ytkit-local-ai-modal__body{border:1px solid CanvasText}.ytkit-local-ai-time,.ytkit-local-ai-modal__close{border-color:ButtonText}}`, 'local-ai');
 			},
 			_hasApi() {
 				return Boolean(readCore().localAi?.has?.('summarizer', win))
@@ -31516,7 +32274,9 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 					this._renderModal(this._title(), t('localSummaryTooShort', 'The captions are too short to pick key lines from.'));
 					return;
 				}
-				this._renderKeyLines(lines, run.videoId);
+				this._renderKeyLines(lines, run.videoId, run.tooLong
+					? t('localSummaryKeyLinesTooLongNote', 'The on-device AI model couldn\u2019t hold this video\u2019s captions, so Astra picked the lines that stand out instead. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
+					: '');
 			},
 			_title() {
 				return t('localSummaryButton', 'Local Summary');
@@ -31591,11 +32351,7 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 						: await (win.Summarizer || win.ai?.summarizer)?.create?.(options);
 					assertCurrentTranscriptRequest(run.videoId, run.signal);
 					if (!summarizer) throw new Error('Summarizer factory returned no instance');
-					const result = await summarizer.summarize(condenseTranscript(transcript.segments, {
-						maxChars: MODEL_INPUT_CHARS,
-						title: transcript.title,
-						locale: transcript.language
-					}), { signal: run.signal });
+					const result = await this._summarizeParts(summarizer, transcript, run);
 					assertCurrentTranscriptRequest(run.videoId, run.signal);
 					const text = String(result || '').trim();
 					if (!text) throw new Error('Summarizer returned no text');
@@ -31607,10 +32363,43 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 					if (error?.name === 'AbortError' && run.signal.aborted) throw error;
 					assertCurrentTranscriptRequest(run.videoId, run.signal);
 					debugLog('LocalAI', `On-device summarizer failed: ${error?.message}`);
+					if (error?.name === 'QuotaExceededError') run.tooLong = true;
 					return false;
 				} finally {
 					summarizer?.destroy?.();
 				}
+			},
+			async _summarizeParts(summarizer, transcript, run) {
+				const options = { title: transcript.title, locale: transcript.language, signal: run.signal };
+				const parts = await planSummaryParts(summarizer, transcript.segments, options);
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (!parts) {
+					return summarizer.summarize(condenseTranscript(transcript.segments, {
+						...options,
+						maxChars: MODEL_INPUT_CHARS
+					}), { signal: run.signal });
+				}
+				if (parts.length === 1) return summarizer.summarize(parts[0], { signal: run.signal });
+				const quota = readQuota(summarizer);
+				const summaries = [];
+				for (let index = 0; index < parts.length; index += 1) {
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					this._renderModal(this._title(), t('localSummaryPartProgressTpl', 'Summarizing part {current} of {total}\u2026')
+						.replace('{current}', String(index + 1))
+						.replace('{total}', String(parts.length)));
+					const part = await fitToQuota(summarizer, parts[index], quota, { signal: run.signal });
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					const summary = String(await summarizer.summarize(part, { signal: run.signal }) || '').trim();
+					if (summary) summaries.push(summary);
+				}
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (!summaries.length) return '';
+				const joined = await fitToQuota(summarizer, summaries.join('\n\n'), quota, {
+					context: PARTS_CONTEXT,
+					signal: run.signal
+				});
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				return summarizer.summarize(joined, { context: PARTS_CONTEXT, signal: run.signal });
 			},
 			_closeModal({ restoreFocus = true } = {}) {
 				const overlay = this._modal;
@@ -31628,10 +32417,10 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 					this._btn?.focus?.({ preventScroll: true });
 				}
 			},
-			_renderKeyLines(lines, videoId) {
+			_renderKeyLines(lines, videoId, note = '') {
 				this._renderModal(
 					t('localSummaryKeyLinesTitle', 'Key lines'),
-					t('localSummaryKeyLinesNote', 'No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
+					note || t('localSummaryKeyLinesNote', 'No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
 				);
 				const list = doc.createElement('ol');
 				list.className = 'ytkit-local-ai-lines';
@@ -31761,14 +32550,16 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 		buildPassages,
 		condenseTranscript,
 		createLocalSummaryFeature,
-		pickKeyLines
+		pickKeyLines,
+		planSummaryParts
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
 			buildPassages,
 			condenseTranscript,
 			createLocalSummaryFeature,
-			pickKeyLines
+			pickKeyLines,
+			planSummaryParts
 		};
 	}
 })();
@@ -32999,7 +33790,7 @@ __astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, sel
 			seen = new Set();
 			stopLooking();
 			if (onHome && typeof IntersectionObserverCtor === 'function') {
-				observer = new IntersectionObserverCtor(onLook, { threshold: 0.5 });
+				observer = new IntersectionObserverCtor(onLook, { threshold: 0.5, delay: 100 });
 			}
 		}
 		const refilter = () => getFeatureById('hideVideosFromHome')?._refilterSoon?.();
@@ -35258,7 +36049,7 @@ __astraDeckRegistry["features/spaced-review/index.js"] = function (globalThis, s
 			_ensureStyles() {
 				if (this._styleEl || !document.head) return;
 				this._styleEl = document.createElement('style');
-				this._styleEl.textContent = `.ytkit-local-ai-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin-left:6px;border-radius:8px;border:1px solid rgba(124,58,237,0.32);background:rgba(124,58,237,0.12);color:#e9d5ff;font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer}.ytkit-local-ai-btn:hover{background:rgba(124,58,237,0.22)}html:not([dark]) .ytkit-local-ai-btn{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.12)}html:not([dark]) .ytkit-local-ai-btn:hover{background:rgba(0,0,0,0.1)}.ytkit-study-work-export{display:inline-flex!important;gap:6px!important;margin-left:8px!important;vertical-align:middle!important;flex-wrap:wrap!important;align-items:center!important}.ytkit-transcript-batch-panel{margin:10px 0!important;padding:10px!important;border:1px solid rgba(255,255,255,0.14)!important;border-radius:6px!important;background:rgba(15,23,42,0.82)!important;color:rgba(255,255,255,0.92)!important;font:12px/1.45 Roboto,Arial,sans-serif!important;max-width:760px!important}.ytkit-transcript-batch-panel[hidden]{display:none!important}.ytkit-transcript-batch-head{display:flex!important;justify-content:space-between!important;gap:12px!important;margin-bottom:8px!important}.ytkit-transcript-batch-title{font-weight:700!important}.ytkit-transcript-batch-summary{opacity:0.76!important;text-align:right!important}.ytkit-transcript-batch-list{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;gap:6px!important;max-height:300px!important;overflow:auto!important}.ytkit-transcript-batch-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;align-items:start!important;padding:6px 0!important;border-top:1px solid rgba(255,255,255,0.08)!important}.ytkit-transcript-batch-row:first-child{border-top:0!important}.ytkit-transcript-batch-video{min-width:0!important}.ytkit-transcript-batch-name{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:rgba(255,255,255,0.94)!important}.ytkit-transcript-batch-meta{display:block!important;color:rgba(255,255,255,0.58)!important}.ytkit-transcript-batch-status{min-width:68px!important;text-align:right!important;font-weight:700!important}.ytkit-transcript-batch-status[data-state="success"]{color:#22c55e!important}.ytkit-transcript-batch-status[data-state="failed"]{color:#f87171!important}.ytkit-transcript-batch-status[data-state="running"]{color:#60a5fa!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="success"]{color:#166534!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="failed"]{color:#b3261e!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="running"]{color:#1d4ed8!important}`;
+				this._styleEl.textContent = `.ytkit-local-ai-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin-left:6px;border-radius:8px;border:1px solid rgba(124,58,237,0.32);background:rgba(124,58,237,0.12);color:#e9d5ff;font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer}.ytkit-local-ai-btn:hover{background:rgba(124,58,237,0.22)}html:not([dark]) .ytkit-local-ai-btn{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.12)}html:not([dark]) .ytkit-local-ai-btn:hover{background:rgba(0,0,0,0.1)}.ytkit-study-work-export{display:inline-flex!important;gap:6px!important;margin-left:8px!important;vertical-align:middle!important;flex-wrap:wrap!important;align-items:center!important}.ytkit-transcript-batch-panel{margin:10px 0!important;padding:10px!important;border:1px solid rgba(255,255,255,0.14)!important;border-radius:6px!important;background:rgba(15,23,42,0.82)!important;color:rgba(255,255,255,0.92)!important;font:12px/1.45 Roboto,Arial,sans-serif!important;max-width:760px!important}.ytkit-transcript-batch-panel[hidden]{display:none!important}.ytkit-transcript-batch-head{display:flex!important;justify-content:space-between!important;gap:12px!important;margin-bottom:8px!important}.ytkit-transcript-batch-title{font-weight:700!important}.ytkit-transcript-batch-summary{opacity:0.76!important;text-align:right!important}.ytkit-transcript-batch-list{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;gap:6px!important;max-height:300px!important;overflow:auto!important}.ytkit-transcript-batch-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;align-items:start!important;padding:6px 0!important;border-top:1px solid rgba(255,255,255,0.08)!important}.ytkit-transcript-batch-row:first-child{border-top:0!important}.ytkit-transcript-batch-video{min-width:0!important}.ytkit-transcript-batch-name{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:rgba(255,255,255,0.94)!important}.ytkit-transcript-batch-meta{display:block!important;color:rgba(255,255,255,0.58)!important}.ytkit-transcript-batch-status{min-width:68px!important;text-align:right!important;font-weight:700!important}.ytkit-transcript-batch-status[data-state="success"]{color:#22c55e!important}.ytkit-transcript-batch-status[data-state="failed"]{color:#f87171!important}.ytkit-transcript-batch-status[data-state="running"]{color:#60a5fa!important}html:not([dark]) .ytkit-transcript-batch-panel{background:#f8fafc!important;color:#0f172a!important;border-color:rgba(15,23,42,0.14)!important}html:not([dark]) .ytkit-transcript-batch-row{border-top-color:rgba(15,23,42,0.08)!important}html:not([dark]) .ytkit-transcript-batch-name{color:#0f172a!important}html:not([dark]) .ytkit-transcript-batch-meta{color:#475569!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="success"]{color:#166534!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="failed"]{color:#b3261e!important}html:not([dark]) .ytkit-transcript-batch-status[data-state="running"]{color:#1d4ed8!important}`;
 				document.head.appendChild(this._styleEl);
 			},
 			_readBookmarks() {
