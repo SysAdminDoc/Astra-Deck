@@ -104,6 +104,13 @@
                 if (!(key in this._memoryLedgers)) this._memoryLedgers[key] = appState.settings[key];
                 return this._memoryLedgers[key];
             },
+            // The settings as this tab counts them, for the settings panel's
+            // "Shorts today" card: in a private window the stored total is
+            // behind the one kept in memory.
+            ledgerSettings() {
+                if (!keepLedgersInMemory()) return appState.settings;
+                return { ...appState.settings, shortsWatchTimeToday: this._ledger('shortsWatchTimeToday') };
+            },
             _persistedToday() {
                 const raw = this._ledger('dwWatchTimeToday') || { date: '', seconds: 0 };
                 const today = this._todayKey();

@@ -1990,6 +1990,13 @@ function panelLanguage() {
         return (_i18n?.overrideLocale || extApi?.i18n?.getUILanguage?.() || 'en').split(/[-_]/)[0].toLowerCase();
     }
 
+// Digital Wellbeing keeps a private window's Shorts time in memory, so the
+// stored total would show a count behind the one the limit uses.
+function ledgerSettings() {
+        const view = typeof getFeatureById === 'function' ? getFeatureById('digitalWellbeing')?.ledgerSettings?.() : null;
+        return view && typeof view === 'object' ? view : appState.settings;
+    }
+
 function isSettingsPanelOpen() {
         return !!document.body?.classList.contains(PANEL_OPEN_CLASS);
     }
@@ -1999,7 +2006,7 @@ function setSettingsPanelOpen(open) {
         const wasOpen = isSettingsPanelOpen();
         if (open && !document.getElementById('ytkit-settings-panel')) buildSettingsPanel();
         if (open) {
-            globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, appState.settings, t);
+            globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, ledgerSettings(), t);
         }
         const panel = document.getElementById('ytkit-settings-panel');
         if (open && !wasOpen && document.activeElement instanceof HTMLElement && !panel?.contains(document.activeElement)) {
@@ -2355,7 +2362,7 @@ function buildSettingsPanel() {
         const createShortsLedgerPresentation = globalThis.YTKitCore?.createShortsLedgerPresentation;
         if (typeof createShortsLedgerPresentation === 'function'
             && !panelFeatureList.some((feature) => feature.id === 'shortsWatchTimeToday')) {
-            panelFeatureList.push(createShortsLedgerPresentation(appState.settings, t));
+            panelFeatureList.push(createShortsLedgerPresentation(ledgerSettings(), t));
         }
         const featuresByCategory = groupFeaturesBySettingsPresentation(
             panelFeatureList,

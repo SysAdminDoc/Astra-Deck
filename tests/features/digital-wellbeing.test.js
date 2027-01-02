@@ -726,6 +726,9 @@ test('in a private window watch time stays in the tab and still counts toward th
     assert.equal(feature._loadShortsToday().seconds, 30);
     assert.equal(feature._overlay?.dataset.kind, 'cap', 'the limit still applies');
     assert.equal(env.video.paused, true);
+    assert.equal(feature.ledgerSettings().shortsWatchTimeToday.seconds, 30,
+        'the settings panel\'s "Shorts today" card reads this tab\'s count');
+    assert.equal(feature.ledgerSettings().dwDailyCapMin, 60, 'the other settings come along');
 });
 
 test('Black Screen First holds the screen black for two seconds before the card, and Reduced Motion drops the fade', (t) => {
