@@ -48,6 +48,7 @@ const STARTING_DETAILS = Object.freeze([
     'hideVideosScopeChannels', 'hideVideosScopeOther',
     'hideShortsOnHome', 'hideShortsInSubscriptions', 'hideShortsBesideVideos', 'hideShortsOnChannels',
     'returnDislikeShowRatio', 'subStyleTextShadow', 'subStyleKeepCreatorStyles', 'captionStudyCardFrames', 'subscriptionShowNewSinceLastVisit',
+    'autoMaxSkipUpscaled', 'captionSoundCueBrackets', 'captionSoundCueMusic',
     'restoreNativeYouTubeUi', 'safeStoreProfile', 'syncSafePrefs', 'apiRetryBackoff', 'releaseUpdateNotice'
 ]);
 

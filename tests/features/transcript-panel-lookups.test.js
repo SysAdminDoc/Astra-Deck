@@ -114,8 +114,9 @@ test('Auto-Open Transcript leaves an open panel alone', () => {
 function tabs(page) {
     const feature = loadFeature('watchPageTabs', { document: page.document, YTKitCore: realCore() });
     const buttons = ['desc', 'comments', 'chapters', 'transcript'].map((key) => {
-        const button = { dataset: { wtab: key }, active: false };
+        const button = { dataset: { wtab: key }, active: false, attrs: {} };
         button.classList = { toggle: (_name, on) => { button.active = on; } };
+        button.setAttribute = (name, value) => { button.attrs[name] = value; };
         return button;
     });
     feature._tabsEl = {
@@ -131,6 +132,7 @@ test('the Transcript tab opens YouTube\'s panel and leaving the tab closes it', 
     feature._activate('transcript');
     assert.equal(page.state.opens, 1);
     assert.equal(page.state.open, true);
+    assert.equal(feature._tabsEl.querySelectorAll().find((b) => b.dataset.wtab === 'transcript').attrs['aria-pressed'], 'true');
     feature._activate('comments');
     assert.equal(page.state.closes, 1);
     assert.equal(page.state.open, false);

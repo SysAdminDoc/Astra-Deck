@@ -183,8 +183,9 @@ test('every shell and subtitle setting renders a real settings card', () => {
     const studyCards = fs.readFileSync(path.join(repoRoot, 'extension', 'features', 'study-cards', 'index.js'), 'utf8');
     for (const match of studyCards.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
     // 69 with Keep Creator Caption Styles, 71 with Selectable Second
-    // Subtitles and Caption Study Mode, 73 with Study Cards and its stills.
-    assert.equal(visualSettingKeys.length, 73);
+    // Subtitles and Caption Study Mode, 73 with Study Cards and its stills,
+    // 76 with Sound Cue Highlighting and its two kinds.
+    assert.equal(visualSettingKeys.length, 76);
     assert.deepEqual(visualSettingKeys.filter((key) => !featureIds.has(key)), []);
     assert.match(settingsPanel, /card\.dataset\.settingKey = f\.settingKey \|\| f\.id/);
     assertUserscriptRunsSettingsPanel();
@@ -448,8 +449,11 @@ test('the Shorts section owns every Shorts schema key without changing schema ca
         assert.equal(refreshShortsLedgerPresentation({ querySelector: () => null }, {}, undefined, now), false);
 
         for (const source of [settingsPanel]) {
-            assert.match(source, /refreshShortsLedgerPresentation\?\.\(document, appState\.settings, t\)/,
+            // ledgerSettings() carries a private window's in-memory Shorts time.
+            assert.match(source, /refreshShortsLedgerPresentation\?\.\(document, ledgerSettings\(\), t\)/,
                 'the module must refresh the ledger after its initial build');
+            assert.doesNotMatch(source, /refreshShortsLedgerPresentation\?\.\(document, appState\.settings, t\)/,
+                'every refresh reads the ledger view, not the stored settings');
         }
     } finally {
         globalThis.YTKitCore = previousCore;
