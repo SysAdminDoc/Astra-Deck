@@ -646,6 +646,8 @@
     "dwCapLockHours",
     "dwWatchTimeWeek",
     "_dwCapLock",
+    "remainingTimeEndsAt",
+    "playlistDurationEndsAt",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

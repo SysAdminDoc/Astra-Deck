@@ -52,6 +52,8 @@ function fakeDocument(answers, extra = {}) {
     return {
         createElement: () => ({ style: {}, dataset: {}, setAttribute() {}, addEventListener() {} }),
         querySelector: () => null,
+        addEventListener() {},
+        removeEventListener() {},
         querySelectorAll(selector) {
             for (const [marker, nodes] of answers) {
                 if (selector.includes(marker)) return nodes;

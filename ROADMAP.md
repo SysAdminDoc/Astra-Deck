@@ -96,13 +96,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: on pause, Describe sends the frame to the on-device model, reads the answer through a polite live region, and accepts one follow-up question. It's off where image input isn't available. On Edge the answer carries Microsoft's watermark, so the screen reader check in `Roadmap_Blocked.md` also confirms it doesn't change what's spoken.
   Complexity: M
 
-- [ ] P3: Show the clock time a video or playlist finishes at the current speed
-  Why: Chrono does it and Astra's remaining-time display stops at a duration.
-  Evidence: Chrono README ("give it a time to finish by, or the minutes you have, and it tells you the speed you need").
-  Touches: Remaining Time and Playlist Duration in `extension/ytkit.js`.
-  Acceptance: an option adds "ends at" in the user's locale and clock format, updated when speed changes.
-  Complexity: S
-
 - [ ] P3: Say when Age Restriction Bypass hits a stricter tier
   Why: yt-dlp's maintainers say the embed route only gets past the lowest tier.
   Evidence: yt-dlp #18197 (2026-12-06); `extension/ytkit.js:18897` uses the embed route.

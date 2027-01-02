@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.124.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `569` entries across `18` categories |
+| Settings schema | `571` entries across `18` categories |
 | Runtime graph | `155` modules, including `60` peeled feature modules and `370` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 562 settings, with its default, the values it takes and which builds have it.
+Every one of the 564 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -489,7 +489,7 @@ Every one of the 562 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 117 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 119 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -497,6 +497,7 @@ Every one of the 562 settings, with its default, the values it takes and which b
 | <a id="setting-remainingTimeDisplay"></a><strong>Remaining Time Display</strong><br><code>remainingTimeDisplay</code> | Show time remaining next to current time in the player, adjusted for playback speed | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-remainingTimeCompact"></a><strong>Compact Remaining Time</strong><br><code>remainingTimeCompact</code> | Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.48.0</code> |
 | <a id="setting-remainingTimeHideFullscreen"></a><strong>Hide in Fullscreen</strong><br><code>remainingTimeHideFullscreen</code> | Hide the remaining time readout while the player is fullscreen | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.48.0</code> |
+| <a id="setting-remainingTimeEndsAt"></a><strong>Show When It Ends</strong><br><code>remainingTimeEndsAt</code> | Adds the clock time the video ends at your current speed, like "ends 9:42 PM", in your own clock format. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.125.0</code> |
 | <a id="setting-autoExitFullscreen"></a><strong>Auto-Exit Fullscreen at End</strong><br><code>autoExitFullscreen</code> | Leave fullscreen automatically when a video finishes, unless a playlist or queue advances to a next video | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-playbackErrorRecovery"></a><strong>Playback Error Auto-Recovery</strong><br><code>playbackErrorRecovery</code> | When the player shows an error screen, reload the page and restore position and speed automatically (max 3 attempts per video) | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-liveSpeedReset"></a><strong>Live Catch-Up Speed Reset</strong><br><code>liveSpeedReset</code> | When a live stream played above 1x catches up to the live edge, reset to 1x; your speed is restored if you seek back behind the edge | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
@@ -505,6 +506,7 @@ Every one of the 562 settings, with its default, the values it takes and which b
 | <a id="setting-liveLatencyMaxRate"></a><strong>Live Catch-up Max Rate</strong><br><code>liveLatencyMaxRate</code> | The fastest speed used while catching up. Your own speed comes back afterward. | Default: <code>1.25</code><br>Range: <code>1.05 to 2</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.59.1</code> |
 | <a id="setting-forceDvr"></a><strong>Force DVR for Live Streams</strong><br><code>forceDvr</code> | Tries to let you rewind live streams that have rewinding turned off. It won't work on every stream. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v4.59.1</code> |
 | <a id="setting-showPlaylistDuration"></a><strong>Show Playlist Duration</strong><br><code>showPlaylistDuration</code> | Display total playlist runtime and speed-adjusted estimate next to the playlist header | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-playlistDurationEndsAt"></a><strong>Show When the Playlist Ends</strong><br><code>playlistDurationEndsAt</code> | Adds the clock time the playlist ends at your current speed. On a video in the playlist it counts from where you are. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.125.0</code> |
 | <a id="setting-showTimeInTabTitle"></a><strong>Show Time in Tab Title</strong><br><code>showTimeInTabTitle</code> | Prepend current playback time [5:23] to the browser tab title | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-reversePlaylist"></a><strong>Reverse Playlist Button</strong><br><code>reversePlaylist</code> | Adds a "Reverse" button to playlist panels to play oldest first | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-rssFeedLink"></a><strong>RSS Feed Link</strong><br><code>rssFeedLink</code> | Shows RSS feed links on channel pages, one with everything and one without Shorts, for subscribing in a feed reader | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

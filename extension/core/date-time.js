@@ -275,8 +275,25 @@
         return formatDurationFallback(seconds, options);
     }
 
+    // The local clock time `seconds` from now, in the locale's own 12- or
+    // 24-hour clock, with the weekday once it falls on another day.
+    function formatEndsAt(seconds, options = {}) {
+        const now = Number.isFinite(options.now) ? options.now : Date.now();
+        const end = new Date(now + Math.max(0, Number(seconds) || 0) * 1000);
+        const sameDay = end.toDateString() === new Date(now).toDateString();
+        const format = { hour: 'numeric', minute: '2-digit', ...(sameDay ? {} : { weekday: 'short' }) };
+        const locale = options.locale ?? core.formatLocale?.();
+        try {
+            return new Intl.DateTimeFormat(locale, format).format(end);
+        } catch (_) {
+            // reason: an invalid locale falls back to US English.
+            return new Intl.DateTimeFormat('en-US', format).format(end);
+        }
+    }
+
     Object.assign(core, {
         formatDuration,
+        formatEndsAt,
         formatAbsoluteYouTubeDate,
         formatApproximateYouTubeDate,
         formatRelativeTimestamp,

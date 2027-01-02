@@ -172,7 +172,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Black Screen Before a Reminder adds 27 for its toggle.
     // Highlight Sound Cues adds 84 for its three toggles.
     // Weekly Watch Limit and Lock My Limits add 96 with the week total and the lock record.
-    assert.equal(assessment.totalBytes, 188606);
+    // The two "ends at" switches add 59.
+    assert.equal(assessment.totalBytes, 188665);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

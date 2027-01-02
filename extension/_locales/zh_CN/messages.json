@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "全屏时隐藏"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "按当前播放速度显示视频结束的时间，例如“21:42 结束”，使用你的时间格式。"
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "显示结束时间"
+  },
   "feature_rememberVolume_desc": {
     "message": "跨视频和会话保持音量级别"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "显示播放列表时长"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "按当前播放速度显示播放列表结束的时间。观看列表中的视频时，从当前位置开始计算。"
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "显示播放列表结束时间"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "追踪已观看视频数、YouTube 使用时间和已隐藏视频数"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} 小时"
+  },
+  "endsAtTpl": {
+    "message": "{time} 结束"
   },
   "reactionSenderChooseOne": {
     "message": "请至少选择一个可用的表情反应。"

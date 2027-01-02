@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "フルスクリーンで非表示"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "今の再生速度で動画が終わる時刻を「21:42 に終了」のように、お使いの時刻形式で表示します。"
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "終了時刻を表示"
+  },
   "feature_rememberVolume_desc": {
     "message": "音量レベルを動画やセッションを超えて保持"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "プレイリストの再生時間を表示"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "今の再生速度で再生リストが終わる時刻を表示します。リスト内の動画を見ているときは、今の位置から数えます。"
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "再生リストの終了時刻を表示"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "視聴した動画数、YouTube での滞在時間、非表示にした動画数を追跡"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} 時間"
+  },
+  "endsAtTpl": {
+    "message": "{time} に終了"
   },
   "reactionSenderChooseOne": {
     "message": "利用可能なリアクションを1つ以上選択してください。"

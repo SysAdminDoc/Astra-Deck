@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "전체 화면에서 숨기기"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "현재 재생 속도로 동영상이 끝나는 시각을 \"오후 9:42 종료\"처럼 내 시간 형식으로 표시합니다."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "종료 시각 표시"
+  },
   "feature_rememberVolume_desc": {
     "message": "동영상과 세션 간에 볼륨 수준 유지"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "재생목록 재생 시간 표시"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "현재 재생 속도로 재생목록이 끝나는 시각을 표시합니다. 재생목록의 동영상을 보는 중이면 지금 위치부터 계산합니다."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "재생목록 종료 시각 표시"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "시청한 동영상 수, YouTube 이용 시간, 숨긴 동영상 수 추적"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count}시간"
+  },
+  "endsAtTpl": {
+    "message": "{time} 종료"
   },
   "reactionSenderChooseOne": {
     "message": "사용 가능한 반응을 하나 이상 선택하세요."

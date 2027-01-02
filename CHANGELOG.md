@@ -6,6 +6,14 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Remaining Time Display can show the clock time the video ends at your current speed, like "ends 9:42 PM", with Show When It Ends. Show Playlist Duration has the same option for a whole playlist, and on a video in the playlist it counts from where you are. Both use your own 12- or 24-hour clock, and name the day once it's past midnight. The idea comes from Chrono.
+
+### Fixed
+
+- Show Playlist Duration kept its speed-adjusted total at the old speed until more rows loaded. It updates when you change the speed now.
+
 ## [4.124.0] (2027-01-01)
 
 ### Added

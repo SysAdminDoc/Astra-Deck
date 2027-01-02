@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "Im Vollbild ausblenden"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "Zeigt die Uhrzeit, zu der das Video bei deiner aktuellen Geschwindigkeit endet, etwa \"endet 21:42\", im Uhrzeitformat deiner Sprache."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "Endzeit anzeigen"
+  },
   "feature_rememberVolume_desc": {
     "message": "Lautstärke über Videos und Sitzungen hinweg beibehalten"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "Playlist-Dauer anzeigen"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "Zeigt die Uhrzeit, zu der die Playlist bei deiner aktuellen Geschwindigkeit endet. Bei einem Video aus der Playlist zählt sie ab deiner Stelle."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "Endzeit der Playlist anzeigen"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "Gesehene Videos, Zeit auf YouTube und ausgeblendete Videos verfolgen"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} Std."
+  },
+  "endsAtTpl": {
+    "message": "endet {time}"
   },
   "reactionSenderChooseOne": {
     "message": "Wähle mindestens eine verfügbare Reaktion aus."

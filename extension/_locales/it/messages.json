@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "Nascondi a schermo intero"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "Aggiunge l'ora in cui il video finisce alla velocità attuale, come \"finisce alle 21:42\", nel tuo formato orario."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "Mostra quando finisce"
+  },
   "feature_rememberVolume_desc": {
     "message": "Mantieni il livello del volume tra video e sessioni"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "Mostra durata Playlist"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "Aggiunge l'ora in cui la playlist finisce alla velocità attuale. Su un video della playlist conta da dove sei."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "Mostra quando finisce la playlist"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "Monitora i video visti, il tempo su YouTube e i video nascosti"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} h"
+  },
+  "endsAtTpl": {
+    "message": "finisce alle {time}"
   },
   "reactionSenderChooseOne": {
     "message": "Scegli almeno una reazione disponibile."

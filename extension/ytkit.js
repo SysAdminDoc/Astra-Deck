@@ -4843,6 +4843,7 @@ const STORAGE_KEYS = Object.freeze({
             remainingTimeDisplay: false,
             remainingTimeCompact: false,
             remainingTimeHideFullscreen: false,
+            remainingTimeEndsAt: false,
             autoExitFullscreen: false,
             playbackErrorRecovery: false,
             persistentQueue: true,
@@ -4864,6 +4865,7 @@ const STORAGE_KEYS = Object.freeze({
             forceDvr: false,
             replayChatDensity: false,
             showPlaylistDuration: false,
+            playlistDurationEndsAt: false,
             showTimeInTabTitle: false,
             customProgressBarColor: '#ff0000',
             compactUnfixedHeader: false,
@@ -14715,8 +14717,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 const hideFs = appState?.settings?.remainingTimeHideFullscreen && document.fullscreenElement;
                 this._el.style.display = hideFs ? 'none' : '';
+                if (hideFs) return;
+                const endsAt = appState?.settings?.remainingTimeEndsAt === true && remaining > 0
+                    ? globalThis.YTKitCore?.formatEndsAt?.(remaining) || ''
+                    : '';
                 // i18n-static: remaining-time readout
-                if (!hideFs) this._el.textContent = `(-${this._formatTime(remaining)})`;
+                this._el.textContent = endsAt
+                    ? `(-${this._formatTime(remaining)} · ${t('endsAtTpl', 'ends {time}').replace('{time}', () => endsAt)})`
+                    : `(-${this._formatTime(remaining)})`;
             },
 
             init() {
@@ -14744,6 +14752,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._attach();
                 this._fullscreenHandler = () => this._update();
                 document.addEventListener('fullscreenchange', this._fullscreenHandler);
+                // A paused video sends no timeupdate, but its end time moves on.
+                if (appState?.settings?.remainingTimeEndsAt === true) {
+                    this._interval = setInterval(() => {
+                        if (!document.hidden && this._videoRef?.paused) this._update();
+                    }, 30000);
+                }
                 addNavigateRule('remainTime', () => {
                     this._el = null;
                     this._scheduleUpdate(2000);
@@ -14752,6 +14766,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             destroy() {
                 if (this._updateTimer) { clearTimeout(this._updateTimer); this._updateTimer = null; }
+                if (this._interval) { clearInterval(this._interval); this._interval = null; }
                 if (this._videoRef && this._handler) {
                     this._videoRef.removeEventListener('timeupdate', this._handler);
                     this._videoRef.removeEventListener('ratechange', this._handler);
@@ -14773,6 +14788,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // Remaining Time sub-features
         { id: 'remainingTimeCompact', name: t('feature_remainingTimeCompact_name', 'Compact Remaining Time'), description: t('feature_remainingTimeCompact_desc', 'Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
         { id: 'remainingTimeHideFullscreen', name: t('feature_remainingTimeHideFullscreen_name', 'Hide in Fullscreen'), description: t('feature_remainingTimeHideFullscreen_desc', 'Hide the remaining time readout while the player is fullscreen'), group: 'Playback', icon: 'eye-off', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
+        { id: 'remainingTimeEndsAt', name: t('feature_remainingTimeEndsAt_name', 'Show When It Ends'), description: t('feature_remainingTimeEndsAt_desc', 'Adds the clock time the video ends at your current speed, like "ends 9:42 PM", in your own clock format.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
         {
             id: 'autoExitFullscreen',
             name: t('feature_autoExitFullscreen_name', 'Auto-Exit Fullscreen at End'),
@@ -14995,11 +15011,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const speed = video?.playbackRate || 1;
                 let text = this._formatDuration(totalSecs);
                 if (speed !== 1) text += ` (${this._formatDuration(Math.round(totalSecs / speed))} at ${speed}x)`;
+                if (appState?.settings?.playlistDurationEndsAt === true) {
+                    const endsAt = globalThis.YTKitCore?.formatEndsAt?.(this._secondsLeft(rows, video, totalSecs) / speed) || '';
+                    if (endsAt) text += ` · ${t('endsAtTpl', 'ends {time}').replace('{time}', () => endsAt)}`;
+                }
                 badge.textContent = text;
+            },
+
+            // What's left to play: on the watch page, the rest of this video
+            // and every row after it; on the playlist page, all of it.
+            _secondsLeft(rows, video, totalSecs) {
+                const current = isWatchPagePath() ? rows.findIndex(row => row.hasAttribute?.('selected')) : -1;
+                if (current < 0) return totalSecs;
+                const read = (row) => globalThis.YTKitCore?.readDurationSeconds?.(row) || 0;
+                const after = rows.slice(current + 1).reduce((sum, row) => sum + read(row), 0);
+                const here = video?.duration > 0 ? Math.max(0, video.duration - video.currentTime) : read(rows[current]);
+                return after + here;
             },
 
             init() {
                 this._scheduleCalculate(2000);
+                // ratechange doesn't bubble, so listen on the way down. The speed
+                // figure used to stay at the old speed until the rows changed.
+                this._rateHandler = (event) => {
+                    if (event.target === getMainVideoElement() && document.querySelector('.ytkit-playlist-duration')) this._scheduleCalculate(300);
+                };
+                document.addEventListener('ratechange', this._rateHandler, true);
+                if (appState?.settings?.playlistDurationEndsAt === true) {
+                    this._clock = setInterval(() => {
+                        if (!document.hidden && document.querySelector('.ytkit-playlist-duration')) this._calculate();
+                    }, 60000);
+                }
                 addNavigateRule('playlistDur', () => this._scheduleCalculate(2000));
                 addMutationRule(this.id, () => {
                     if (this._calculateTimer) return;
@@ -15011,11 +15053,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {
                 if (this._calculateTimer) clearTimeout(this._calculateTimer);
                 this._calculateTimer = null;
+                if (this._rateHandler) document.removeEventListener('ratechange', this._rateHandler, true);
+                this._rateHandler = null;
+                clearInterval(this._clock);
+                this._clock = null;
                 removeNavigateRule('playlistDur');
                 removeMutationRule(this.id);
                 document.querySelectorAll('.ytkit-playlist-duration').forEach(el => el.remove());
             }
         },
+        { id: 'playlistDurationEndsAt', name: t('feature_playlistDurationEndsAt_name', 'Show When the Playlist Ends'), description: t('feature_playlistDurationEndsAt_desc', 'Adds the clock time the playlist ends at your current speed. On a video in the playlist it counts from where you are.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'showPlaylistDuration', init(){}, destroy(){} },
         {
             id: 'showTimeInTabTitle',
             name: t('feature_showTimeInTabTitle_name', 'Show Time in Tab Title'),

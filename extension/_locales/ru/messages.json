@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "Скрывать в полноэкранном режиме"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "Показывает, во сколько закончится видео при текущей скорости, например «закончится в 21:42», в вашем формате времени."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "Показывать время окончания"
+  },
   "feature_rememberVolume_desc": {
     "message": "Сохранять уровень громкости между видео и сессиями"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "Показать длительность плейлиста"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "Показывает, во сколько закончится плейлист при текущей скорости. На видео из плейлиста считает от текущего места."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "Показывать окончание плейлиста"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "Отслеживать просмотренные видео, время на YouTube и скрытые видео"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} ч"
+  },
+  "endsAtTpl": {
+    "message": "закончится в {time}"
   },
   "reactionSenderChooseOne": {
     "message": "Выберите хотя бы одну доступную реакцию."

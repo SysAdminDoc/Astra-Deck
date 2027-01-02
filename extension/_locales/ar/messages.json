@@ -5247,6 +5247,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "إخفاء في ملء الشاشة"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "يضيف الوقت الذي ينتهي فيه الفيديو بسرعتك الحالية، مثل \"ينتهي 9:42 م\"، بتنسيق ساعتك."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "عرض وقت الانتهاء"
+  },
   "feature_rememberVolume_desc": {
     "message": "حفظ مستوى الصوت عبر الفيديوهات والجلسات"
   },
@@ -5546,6 +5552,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "عرض مدة قائمة التشغيل"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "يضيف الوقت الذي تنتهي فيه قائمة التشغيل بسرعتك الحالية. عند مشاهدة فيديو منها يحسب من موضعك."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "عرض وقت انتهاء قائمة التشغيل"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "تتبع الفيديوهات المشاهدة والوقت على YouTube والفيديوهات المخفية"
@@ -7629,6 +7641,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} ساعة"
+  },
+  "endsAtTpl": {
+    "message": "ينتهي {time}"
   },
   "reactionSenderChooseOne": {
     "message": "اختر تفاعلًا واحدًا متاحًا على الأقل."

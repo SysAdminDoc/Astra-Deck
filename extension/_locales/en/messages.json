@@ -5266,6 +5266,12 @@
   "feature_remainingTimeHideFullscreen_name": {
     "message": "Hide in Fullscreen"
   },
+  "feature_remainingTimeEndsAt_desc": {
+    "message": "Adds the clock time the video ends at your current speed, like \"ends 9:42 PM\", in your own clock format."
+  },
+  "feature_remainingTimeEndsAt_name": {
+    "message": "Show When It Ends"
+  },
   "feature_rememberVolume_desc": {
     "message": "Persist your volume level across videos and sessions"
   },
@@ -5567,6 +5573,12 @@
   },
   "feature_showPlaylistDuration_name": {
     "message": "Show Playlist Duration"
+  },
+  "feature_playlistDurationEndsAt_desc": {
+    "message": "Adds the clock time the playlist ends at your current speed. On a video in the playlist it counts from where you are."
+  },
+  "feature_playlistDurationEndsAt_name": {
+    "message": "Show When the Playlist Ends"
   },
   "feature_showStatisticsDashboard_desc": {
     "message": "Track videos watched, time on YouTube, and videos hidden"
@@ -7657,6 +7669,9 @@
   },
   "rangeHoursTpl": {
     "message": "{count} hr"
+  },
+  "endsAtTpl": {
+    "message": "ends {time}"
   },
   "reactionSenderChooseOne": {
     "message": "Choose at least one available reaction."
